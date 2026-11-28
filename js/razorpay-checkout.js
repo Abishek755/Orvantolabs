@@ -263,14 +263,25 @@
   }
 
   /* ---------- after payment: wait for the claim link, then redirect ---------- */
+  var CLAIM_BASE = CFG.claimUrl || 'https://vanto-connect.vercel.app/claim';
+  // Only ever redirect to https on the claim page's own origin — never to a
+  // javascript:/data: URL or another site, whatever the API happens to return.
+  function safeClaimUrl(raw) {
+    try {
+      var base = new URL(CLAIM_BASE);
+      var u = new URL(raw, base);
+      return u.protocol === 'https:' && u.origin === base.origin ? u.toString() : null;
+    } catch (e) { return null; }
+  }
   function claimTarget(d) {
     if (!d) return null;
     var url = d.claim_url || d.url;
     if (typeof url === 'string' && url) {
-      try { return new URL(url, CFG.claimUrl || 'https://vanto-connect.vercel.app/claim').toString(); } catch (e) { /* bad URL */ }
+      var safe = safeClaimUrl(url);
+      if (safe) return safe;
     }
     var token = d.token || d.claim_token;
-    if (typeof token === 'string' && token) return (CFG.claimUrl || 'https://vanto-connect.vercel.app/claim') + '?token=' + encodeURIComponent(token);
+    if (typeof token === 'string' && token) return safeClaimUrl(CLAIM_BASE + (CLAIM_BASE.indexOf('?') > -1 ? '&' : '?') + 'token=' + encodeURIComponent(token));
     return null;
   }
 
