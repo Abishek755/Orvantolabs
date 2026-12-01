@@ -36,7 +36,7 @@
     ['catalog', 'WhatsApp product catalog'],
     ['analytics_cpl', 'Click-to-WhatsApp ad tracking & cost per lead'],
     ['crm_attachment_pdf', 'Zoho CRM attachments as PDF'],
-    ['zoho_books_pdf', 'Zoho Books quote & invoice PDFs'],
+    ['zoho_books_pdf', 'Branded Zoho CRM Quotes & Invoices PDFs'],
     ['ai_agent', 'AI agent']
   ];
   // Usage limits shown on the cards. null = Unlimited, 0 = None.
@@ -66,8 +66,12 @@
     return '$' + (Math.round(v) === v ? String(v) : v.toFixed(2));
   }
   function isLifetime(code) { return /lifetime|founding/i.test(code); }
+  // Quotes & invoices are Zoho CRM's own modules — normalise any older "Zoho Books" wording from the API.
+  function crmDocs(s) {
+    return s.replace(/Zoho Books branded PDFs/gi, 'Branded Zoho CRM Quotes & Invoices PDFs').replace(/Zoho Books/gi, 'Zoho CRM Quotes & Invoices');
+  }
   function bullets(list) {
-    return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && x.trim(); }).map(function (x) { return x.trim(); }).slice(0, 15) : [];
+    return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && x.trim(); }).map(function (x) { return crmDocs(x.trim()); }).slice(0, 15) : [];
   }
 
   /* Validate + sort the API payload. Returns null if unusable. INR is optional

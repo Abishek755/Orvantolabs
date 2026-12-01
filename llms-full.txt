@@ -1,0 +1,120 @@
+# Vanto Connect by Orvanto Labs — full product reference
+
+> Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM. Teams answer, call, automate and broadcast on WhatsApp without leaving Zoho CRM, and send Zoho CRM Quotes & Invoices as WhatsApp PDFs in one click. Customers bring their own Meta WhatsApp Business Cloud API account (BYOC): Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
+
+Last updated: 2026-12-01
+Website: https://orvantolabs.in/
+Demo video: https://youtu.be/kJffe9H-tyA
+Savings calculator: https://orvantolabs.in/calculator
+Contact: info@orvantolabs.in · https://orvantolabs.in/contact
+
+## Company
+
+Vanto Connect is a product of Orvanto Labs, based in Kovilpatti, Tamil Nadu, India. Orvanto Labs is independent and is not affiliated with, sponsored by or endorsed by Zoho or Meta. Zoho and Zoho CRM are trademarks of Zoho Corporation; WhatsApp and Meta are trademarks of Meta Platforms, Inc.
+
+## Product overview
+
+Vanto Connect lives inside Zoho CRM, so WhatsApp conversations, calls, bot answers and documents stay on the Lead and Contact records your team already works from. It connects to the official Meta WhatsApp Cloud API through the customer's own Meta WhatsApp Business account. There is no per-message resale: Meta charges the customer directly, and Vanto Connect shows that spend in real time.
+
+## Features
+
+### Native Zoho CRM inbox
+- Shared WhatsApp team inbox inside Zoho CRM, with multi-agent chat assignment
+- Conversations linked to Zoho CRM Leads and Contacts, with instant field sync
+- Bots pause automatically for 24 hours the moment a human agent replies; one click resumes them
+
+### WebRTC voice calling
+- WhatsApp Business voice calling from the browser inside Zoho CRM (WebRTC)
+- Call routing, call auto-reply and call logging on the Zoho CRM record
+- Included minutes: Growth 1,000 per month, Pro 5,000 per month (not included in Starter)
+
+### No-code AI bots
+- n8n-style visual bot studio: drag-and-drop node canvas with multi-branch If/Else logic
+- Smart Questions that validate Name, Email, Phone and Number answers before they reach Zoho CRM
+- Off-topic side-question guard that answers FAQs without corrupting captured lead data
+- 1-click "Build My Bot" generator from a plain-English description
+- No-code keyword and menu bots on Growth and Pro; an AI agent on Pro
+
+### 1-click Zoho CRM Quotes & Invoices
+- Send Zoho CRM Quotes & Invoices to customers as WhatsApp PDFs in one click
+- PDFs per month: Starter 50, Growth 500, Pro unlimited, with branded Zoho CRM Quotes & Invoices PDFs on Pro
+- Zoho CRM attachments as PDF on Growth and Pro
+
+### Broadcasts
+- Template-based WhatsApp broadcasts to opted-in contacts
+- Broadcast contacts per month: Starter 250, Growth 5,000, Pro unlimited
+
+### Meta spend analytics and ad attribution
+- Real-time Meta spend from the customer's own account, by category: Marketing, Utility, Authentication and Service
+- Click-to-WhatsApp ad lead tracking and cost per lead (Growth and Pro)
+- WhatsApp product catalog (Growth and Pro)
+
+## Pricing
+
+All plans use the customer's own Meta WhatsApp Business Cloud API account. Meta's message charges are billed by Meta, at Meta's official rates, with 0% markup from Vanto Connect. Applicable taxes may be added at checkout. INR pricing is for customers in India.
+
+### Monthly plans
+
+| Plan | India (INR) / month | Global (USD) / month | Team seats | Broadcast contacts / month | Automations / month | Voice minutes / month | Quote & invoice PDFs / month |
+|---|---|---|---|---|---|---|---|
+| Starter | ₹499 | $25 | 2 | 250 | 100 | — | 50 |
+| Growth | ₹1,499 | $49 | 10 | 5,000 | 2,500 | 1,000 | 500 |
+| Pro | ₹2,499 | $69 | Unlimited | Unlimited | 25,000 | 5,000 | Unlimited |
+
+WhatsApp messages are unlimited on every plan (Meta's own charges still apply).
+
+### Annual plans (2 months free)
+
+| Plan | India (INR) / year | Global (USD) / year |
+|---|---|---|
+| Starter | ₹4,990 | $249.99 |
+| Growth | ₹14,990 | $490 |
+| Pro | ₹24,990 | $690 |
+
+### Founding Lifetime Access (limited launch offer)
+
+- One-time payment instead of recurring billing, starting at ₹14,999 (India) or $650 (Global)
+- Limited to the first 50 workspaces and arranged as a custom deal
+- Includes the full Growth and Pro feature set, within fair-use limits: up to 10 Zoho CRM users, 10,000 automated bot/inbox messages per month and 10 active bot flows
+- "Lifetime" means for as long as Orvanto Labs continues to operate and offer Vanto Connect
+
+### Payments
+
+- India (INR) plans are paid through Razorpay; Global (USD) plans through a merchant-of-record checkout provider
+- Monthly plans renew every month and annual plans every year until cancelled
+
+## How the savings calculator works
+
+The calculator at https://orvantolabs.in/calculator compares three options for a monthly volume of marketing and utility messages and a team size:
+
+1. A typical markup-based WhatsApp provider (an illustrative assumption, not a quote from any company): a ₹2,499 / $49 monthly platform fee plus about 20% over Meta's rate. In India that is ₹1.05 per marketing and ₹0.145 per utility message; for Global it assumes about $0.018 markup per marketing message.
+2. Vanto Connect monthly: the cheapest plan that fits the team size and monthly marketing (broadcast) volume, plus Meta's direct rates with 0% markup. India rates used: ₹0.8631 per marketing and ₹0.1150 per utility message.
+3. Vanto Connect Founding Lifetime: the one-time price, then only Meta's charges. Payback period = lifetime price ÷ the monthly platform fee and markup avoided.
+
+Meta charges per delivered template message. Service replies are free, and utility templates sent inside an open 24-hour customer-service window are free. Meta's rates vary by country and change from time to time; Global results leave Meta's charge out because it is the same in every option. Results are estimates and exclude taxes.
+
+## Questions and answers
+
+### What is Vanto Connect?
+Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM by Orvanto Labs. It adds a shared WhatsApp inbox, WhatsApp voice calling, no-code bots, template broadcasts and 1-click Zoho CRM Quotes & Invoices to Zoho CRM, so teams handle WhatsApp from the CRM records they already use.
+
+### Do I need my own Meta WhatsApp Business Cloud API account?
+Yes. Vanto Connect uses a Bring Your Own Cloud (BYOC) model: you connect your own Meta WhatsApp Business Cloud API account, and Meta bills you directly. You keep ownership of your WhatsApp Business account and phone number.
+
+### Does Orvanto Labs add a markup to Meta's message charges?
+No — 0% markup. You pay Meta directly at Meta's official rates, and Vanto Connect shows your real-time spend by category (Marketing, Utility, Authentication and Service). You pay Orvanto Labs only for your Vanto Connect plan or launch licence.
+
+### Which Zoho CRM editions does Vanto Connect work with?
+Vanto Connect is built for Zoho CRM and installs into your existing Zoho CRM organization. Tell Orvanto Labs your Zoho CRM edition when you book the free 15-minute setup call, and compatibility is confirmed before you pay.
+
+### How long does onboarding take?
+Onboarding starts with a free 15-minute setup call: Orvanto Labs connects your Meta WhatsApp Business Cloud API account and activates Vanto Connect inside your Zoho CRM. If your Meta Business account still needs verification, or your message templates need approval, Meta's own review can take longer. Book the call here: https://orvantolabs.in/contact
+
+### Can I send Zoho CRM quotes and invoices on WhatsApp?
+Yes. Vanto Connect sends Zoho CRM Quotes & Invoices to customers as WhatsApp PDFs in one click: 50 PDFs a month on Starter, 500 on Growth and unlimited on Pro, with branded Zoho CRM Quotes & Invoices PDFs on Pro.
+
+### How much does Vanto Connect cost?
+Monthly plans cost ₹499 / ₹1,499 / ₹2,499 in India or $25 / $49 / $69 globally for Starter / Growth / Pro. Annual plans are 10 months' price: ₹4,990 / ₹14,990 / ₹24,990 or $249.99 / $490 / $690. Founding Lifetime Access is a one-time launch offer for the first 50 workspaces, starting at ₹14,999 or $650. Meta's message charges are paid to Meta directly, with no markup. Applicable taxes may be added at checkout.
+
+### Can I cancel, and can I get a refund?
+You can cancel a monthly or annual plan at any time; cancelling stops the next renewal and you keep access until the end of the period you have paid for. If technical onboarding cannot be completed, you can request a refund within 7 days of your first payment. Once Zoho/Meta workspace activation has been delivered, and for renewals, payments are non-refundable. Details: https://orvantolabs.in/refund

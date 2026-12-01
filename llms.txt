@@ -1,0 +1,27 @@
+# Vanto Connect by Orvanto Labs
+
+> Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM by Orvanto Labs (Kovilpatti, Tamil Nadu, India). It gives sales and support teams a shared WhatsApp inbox, WhatsApp voice calling, no-code bots, template broadcasts and 1-click Zoho CRM Quotes & Invoices sent as WhatsApp PDFs. Customers bring their own Meta WhatsApp Business Cloud API account: Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
+
+Pricing (monthly): India (INR) Starter ₹499, Growth ₹1,499, Pro ₹2,499; Global (USD) Starter $25, Growth $49, Pro $69. Annual billing is 10 months' price (2 months free). Founding Lifetime Access is a limited one-time launch offer for the first 50 workspaces, starting at ₹14,999 (India) or $650 (Global). Applicable taxes may be added at checkout. Onboarding starts with a free 15-minute setup call.
+
+## Product
+
+- [Vanto Connect home](https://orvantolabs.in/): Overview, features, plans, launch offer and FAQ
+- [Product demo video (42 seconds)](https://youtu.be/kJffe9H-tyA): Vanto Connect running inside Zoho CRM on the official Meta WhatsApp Cloud API
+- [Full product reference](https://orvantolabs.in/llms-full.txt): Complete features, exact INR/USD pricing, plan limits and detailed Q&As
+
+## Pricing
+
+- [Plans & pricing](https://orvantolabs.in/#pricing): Starter, Growth and Pro plans, monthly or annual, in INR or USD
+- [Founding Lifetime Access](https://orvantolabs.in/#launch-offer): One-time launch licence, starting at ₹14,999 / $650, for up to 10 Zoho CRM users
+- [Zero-markup savings calculator](https://orvantolabs.in/calculator): Compare a markup-based WhatsApp provider with Vanto Connect and see the Founding Lifetime payback period
+
+## Legal
+
+- [Privacy Policy](https://orvantolabs.in/privacy): What data Vanto Connect processes and why
+- [Terms of Service](https://orvantolabs.in/terms): Plans, fair-use limits, Meta compliance and Indian jurisdiction
+- [Refund & Cancellation Policy](https://orvantolabs.in/refund): Cancellation and refund rules for plans and launch licences
+
+## Optional
+
+- [Contact & support](https://orvantolabs.in/contact): Sales questions, the free 15-minute setup call and product support (info@orvantolabs.in)

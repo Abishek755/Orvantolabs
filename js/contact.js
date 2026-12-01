@@ -15,8 +15,20 @@
     var opt = select.querySelector('option[data-plan="' + plan + '"]');
     if (opt) opt.selected = true;
   }
-  // Founding Lifetime is a custom deal: start the message for the visitor
   var msg = document.getElementById('f-msg');
+  // Free setup call (from the savings calculator): carry the scenario over.
+  // Only whole numbers within the calculator's ranges are used.
+  if (plan === 'setup' && msg && !msg.value) {
+    var q = new URLSearchParams(window.location.search);
+    var n = function (k, lo, hi) { var s = q.get(k) || ''; if (!/^\d{1,6}$/.test(s)) return null; var v = parseInt(s, 10); return v >= lo && v <= hi ? v : null; };
+    var mk = n('mk', 0, 100000), ut = n('ut', 0, 100000), ag = n('ag', 1, 25);
+    var fmt = function (v) { return v.toLocaleString('en-IN'); };
+    msg.value = 'Hi, I’d like to book the free 15-minute setup call for Vanto Connect.\n\nCompany:\nZoho CRM edition:\nPreferred day and time:\n' +
+      (mk !== null && ut !== null && ag !== null
+        ? '\nFrom the savings calculator: ' + fmt(mk) + ' marketing and ' + fmt(ut) + ' utility messages a month, ' + ag + (ag === 1 ? ' agent' : ' agents') + (q.get('r') === 'IN' ? ' (India).' : ' (Global).') + '\n'
+        : '');
+  }
+  // Founding Lifetime is a custom deal: start the message for the visitor
   if (plan === 'lifetime' && msg && !msg.value) {
     msg.value = 'Hi, I’d like to request Founding Lifetime Access for our Zoho CRM workspace.\n\nCompany:\nZoho CRM edition:\nNumber of Zoho CRM users:\n';
   }
