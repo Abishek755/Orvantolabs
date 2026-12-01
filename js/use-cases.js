@@ -335,9 +335,14 @@
       var b = e.target.closest ? e.target.closest('[data-uc]') : null;
       if (b) select(b.getAttribute('data-uc'), { user: true });
     });
-    // Deep link: /use-cases#edtech opens that playbook.
+    // Deep link: /use-cases#edtech opens that business and scrolls to its details (e.g. from the home page cards).
     var hash = (location.hash || '').slice(1).replace(/[^a-z-]/g, '');
-    if (hash && byId(hash)) select(hash);
+    if (hash && byId(hash)) {
+      select(hash);
+      var go = function () { book.scrollIntoView({ block: 'start' }); };
+      if (document.readyState === 'complete') requestAnimationFrame(go);
+      else window.addEventListener('load', go, { once: true });
+    }
   }
 
   function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-use-cases]'), mount); }
