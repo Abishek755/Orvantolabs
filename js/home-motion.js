@@ -135,7 +135,8 @@
     var sec = document.querySelector('[data-hf]');
     if (!sec) return;
     var N = 5;
-    var HALF = 0.15;  // overlap: the cross-dissolve runs from 15% of a step before each boundary to 15% after
+    var HALF = 0.375; // overlap window = 15% of the whole track (0.75 of a step), centred on each boundary;
+                      // each card is fully settled around its step's centre (where the tabs land)
     var tabs = Array.prototype.slice.call(sec.querySelectorAll('[data-hf-tab]'));
     var panels = Array.prototype.slice.call(sec.querySelectorAll('.hf-panel'));
     var asms = Array.prototype.slice.call(sec.querySelectorAll('.hf-asm'));
