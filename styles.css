@@ -1215,58 +1215,68 @@ html.js .calc-noscript { display: none; }
 .page-calculator .eyebrow::before { display: none; }
 .calc-hero .page-hero-copy, .calc-hero-copy { min-width: 0; }
 .calc-hero .meta-row { margin-top: 14px; }
-/* Hero: flat monthly spend comparison, driven live by js/calculator.js */
-.spend-card { padding: 18px 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 36px -24px rgba(15, 23, 42, 0.3); display: grid; gap: 14px; min-width: 0; }
-.spend-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.spend-title { font: 600 14.5px/1.3 var(--font-display); letter-spacing: -0.01em; color: var(--ink); margin: 0; }
-.spend-live { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--emerald-700); }
-.spend-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
-.spend-row { display: grid; gap: 6px; }
-.spend-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.spend-name { font: 600 13px/1.3 var(--font-body); color: var(--ink-2); }
-.spend-amt { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.spend-bar { height: 10px; border-radius: 999px; overflow: hidden; }
-.spend-bar i { display: block; height: 100%; border-radius: inherit; transition: width .35s ease; }
-.is-bsp .spend-bar { background: #FEE2E2; } .is-bsp .spend-bar i { background: #DC2626; }
-.is-vc .spend-bar { background: #D1FAE5; } .is-vc .spend-bar i { background: #10B981; }
-.spend-sub { font-size: 12px; line-height: 1.35; color: var(--ink-3); }
-.spend-badge { margin: 2px 0 0; padding: 10px 12px; border-radius: 10px; background: #047857; color: #FFFFFF; font: 700 13.5px/1.35 var(--font-display); letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
-.spend-note { margin: -6px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { .spend-bar i { transition: none; } }
+/* Hero: quick-start presets that load a scenario into the calculator (js/calculator.js) */
+.preset-card { padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 36px -24px rgba(15, 23, 42, 0.3); min-width: 0; }
+.preset-title { margin: 0 0 12px; font: 600 14.5px/1.3 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.preset-list { display: grid; gap: 8px; }
+.preset { position: relative; display: grid; gap: 4px; width: 100%; text-align: left; padding: 11px 14px 11px 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--alabaster); cursor: pointer; font: inherit; color: var(--ink); transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+.preset::before { content: ""; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; border: 1.5px solid var(--line-2); background: #FFFFFF; transition: border-color .15s ease, box-shadow .15s ease; }
+@media (hover: hover) { .preset:hover { border-color: var(--ink-3); background: #FFFFFF; } }
+.preset:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.preset[aria-pressed="true"] { border-color: var(--emerald); background: #ECFDF5; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
+.preset[aria-pressed="true"]::before { border-color: var(--emerald); box-shadow: inset 0 0 0 3.5px #FFFFFF; background: var(--emerald); }
+.preset-name { font: 600 14px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.preset-vals { font: 500 12px/1.35 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.preset[aria-pressed="true"] .preset-vals { color: var(--emerald-800); }
+.preset-help { margin: 12px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+.page-calculator [data-calc] { scroll-margin-top: calc(var(--nav-h) + 12px); }
 
-/* Region switching for the hero chart and rate card (set by js/calculator.js; India shows ₹ before it runs) */
+/* Region-matched copy on /calculator (data-currency set by js/calculator.js; India shows ₹ before it runs) */
 html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { display: none; }
 
-/* Why Vanto Connect costs less: colour-coded cards */
-#method h2 { margin: 0; }
-.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.why-card { --acc: #10B981; --acc-ink: #047857; --tint: #ECFDF5; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--tint) 0%, #FFFFFF 75%); box-shadow: var(--shadow-1); transition: transform .2s ease, box-shadow .2s ease; }
-.why-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--acc); }
-.why-sky { --acc: #2563EB; --acc-ink: #1D4ED8; --tint: #EFF6FF; }
-.why-amber { --acc: #D97706; --acc-ink: #B45309; --tint: #FFFBEB; }
-.why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-3); }
-.why-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--acc); color: #FFFFFF; }
-.why-icon svg { width: 20px; height: 20px; }
-.why-card h3 { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); }
-.why-card p { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
-.why-pill { margin-top: auto; align-self: flex-start; display: inline-flex; padding: 7px 11px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); font: 600 12px/1.3 var(--font-mono); color: var(--acc-ink); font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .why-card:hover { transform: none; } }
-
-/* One rate card for the active region */
-.rate-card { margin-top: 20px; padding: 18px 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow-1); }
-.rate-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.rate-card-head h3 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
-.rate-region { padding: 5px 10px; border-radius: 999px; background: var(--mist); font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-.rate-compare thead th { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); background: var(--alabaster); }
-.rate-compare thead th.col-bsp { background: #FEF2F2; color: #B91C1C; }
-.rate-compare thead th.col-vc { background: #ECFDF5; color: #047857; }
-.rate-compare td small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
-.rate-compare td:last-child { color: #065F46; font-weight: 600; }
-.rate-note { margin-top: 12px; }
-@media (max-width: 860px) { .why-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Where your money goes: light BSP card vs dark Vanto Connect card */
+.money-flow h2 { margin: 0; }
+.mf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.mf-card { display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 14px; min-width: 0; }
+.mf-card h3 { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.15rem; letter-spacing: -0.015em; }
+.mf-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font: 600 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.mf-chain { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mf-pill { display: inline-flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 36px; padding: 7px 12px; border-radius: 10px; font: 600 13px/1.25 var(--font-body); }
+.mf-pill small { font: 500 11.5px/1.3 var(--font-body); }
+.flow-arrow { display: inline-flex; flex: none; }
+.flow-arrow svg { width: 16px; height: 16px; }
+.mf-plus { font: 600 16px/1 var(--font-body); }
+.mf-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mf-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: var(--fs-sm); line-height: 1.55; }
+.mf-mark { width: 8px; height: 8px; margin: 7px 0 0 4px; border-radius: 50%; }
+/* Traditional BSP: muted slate with coral accents */
+.mf-bsp { background: linear-gradient(180deg, #FFF5F5 0%, #F8FAFC 70%); border: 1px solid #E2E8F0; color: var(--ink); }
+.mf-bsp .mf-tag { background: #FEE2E2; color: #B91C1C; }
+.mf-bsp .mf-pill { background: #FFFFFF; border: 1px solid #E2E8F0; color: var(--ink-2); }
+.mf-bsp .mf-pill-mid { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+.mf-bsp .mf-pill-mid small { color: #B91C1C; }
+.mf-bsp .flow-arrow { color: #F87171; }
+.mf-bsp .mf-list li { color: var(--ink-2); }
+.mf-bsp .mf-mark { background: #F87171; }
+/* Vanto Connect: dark navy with emerald accents */
+.mf-vc { background: #0F172A; border: 1px solid #0F172A; color: #F8FAFC; box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.6); }
+.mf-vc .mf-tag { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+.mf-vc .mf-pill { background: rgba(248, 250, 252, 0.06); border: 1px solid rgba(248, 250, 252, 0.14); color: #F8FAFC; }
+.mf-vc .mf-pill-go { background: #10B981; border-color: #10B981; color: #052E1F; }
+.mf-vc .mf-pill-go small { color: #064E3B; }
+.mf-vc .flow-arrow, .mf-vc .mf-plus { color: #34D399; }
+.mf-vc .mf-list li { color: #CBD5E1; }
+.mf-vc .mf-list b { color: #F8FAFC; }
+.mf-vc .mf-mark { background: #10B981; }
+/* Compact conversion strip */
+.cta-strip { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 18px 22px; border-radius: 14px; border: 1px solid #A7F3D0; background: linear-gradient(90deg, #ECFDF5 0%, #F0F9FF 100%); }
+.cta-strip-text { margin: 0; font: 600 1.05rem/1.4 var(--font-display); letter-spacing: -0.01em; color: var(--ink); max-width: 46ch; }
+.cta-strip-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cta-strip-link { font-weight: 600; white-space: nowrap; }
+@media (max-width: 860px) { .mf-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) {
-  .spend-card { padding: 16px; }
-  .rate-card { padding: 14px 12px; }
-  .rate-compare th, .rate-compare td { padding: 10px 6px; font-size: 13px; }
-  .rate-compare td.num, .rate-compare th.num { white-space: normal; }
+  .mf-card { padding: 18px; }
+  .cta-strip { padding: 16px; }
+  .cta-strip-actions, .cta-strip-actions .btn { width: 100%; }
+  .cta-strip-actions .btn { justify-content: center; }
 }

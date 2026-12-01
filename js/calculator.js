@@ -320,21 +320,14 @@
         ? 'Estimates, excluding taxes. Meta direct rates (India): ' + M(rt.metaM, 4) + ' per marketing and ' + M(rt.metaU, 4) + ' per utility message; Meta revises its rate card from time to time. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee with ' + rt.agentsIncluded + ' agents included, ' + M(rt.agentFee) + ' per extra agent a month, and about 20% over Meta’s rate (' + M(rt.bspM, 2) + ' marketing, ' + M(rt.bspU, 3) + ' utility). Every provider prices differently, so check yours.'
         : '*Meta’s per-message rates vary by country and are identical in every option, so they’re left out of these totals. Estimates, excluding taxes. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee with ' + rt.agentsIncluded + ' agents included, ' + M(rt.agentFee) + ' per extra agent a month, and about ' + M(rt.markM, 3) + ' markup per marketing message; utility markups aren’t counted, so real savings may be higher. Every provider prices differently, so check yours.');
 
-      // Page visuals outside the widget (hero spend chart, region-matched rate card) follow the calculator.
+      // Page elements outside the widget follow the calculator: region-matched copy, presets, setup-call links.
       Array.prototype.forEach.call(document.querySelectorAll('[data-calc-region]'), function (n) { n.setAttribute('data-currency', cur); });
-      var plus = r.metaIncluded ? '/mo' : '/mo + Meta';
-      var top = Math.max(r.bsp.monthly, r.monthly.monthly) || 1;
-      var payShort = !isFinite(lt.paybackMonths) ? 'n/a' : lt.paybackMonths < 1 ? '<1 mo' : (Math.round(lt.paybackMonths * 10) / 10) + ' mo';
-      Array.prototype.forEach.call(document.querySelectorAll('[data-spend-card]'), function (c) {
-        function put(k, v) { var n = c.querySelector('[data-spend="' + k + '"]'); if (n) n.textContent = v; }
-        put('bsp', M(r.bsp.monthly) + plus);
-        put('vc', M(r.monthly.monthly) + plus);
-        put('bsp-sub', r.metaIncluded ? 'Platform + 20% markup + extra seats' : 'Platform + markup + extra seats');
-        put('badge', (save >= 0 ? 'Save ' + M(save) + '/yr' : 'Costs ' + M(-save) + '/yr more') + ' · ' + payShort + ' Lifetime payback');
-        put('note', N(i.marketing) + ' marketing · ' + N(i.utility) + ' utility · ' + i.agents + (i.agents === 1 ? ' agent' : ' agents') + ' · Vanto ' + plan.name + ' plan');
-        var bb = c.querySelector('[data-spend-bar="bsp"]'), vb = c.querySelector('[data-spend-bar="vc"]');
-        if (bb) bb.style.width = Math.max(4, r.bsp.monthly / top * 100) + '%';
-        if (vb) vb.style.width = Math.max(4, r.monthly.monthly / top * 100) + '%';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-calc-preset]'), function (b) {
+        var on = +b.getAttribute('data-mk') === i.marketing && +b.getAttribute('data-ut') === i.utility && +b.getAttribute('data-ag') === i.agents;
+        b.setAttribute('aria-pressed', String(on));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-calc-cta]'), function (a) {
+        a.setAttribute('href', '/contact?plan=setup&r=' + (cur === 'INR' ? 'IN' : 'GL') + '&mk=' + i.marketing + '&ut=' + i.utility + '&ag=' + i.agents);
       });
 
       // CTA carries the scenario into the contact form
@@ -355,6 +348,25 @@
       });
       n.addEventListener('change', function () { state[k] = clamp(n.value, lim[0], lim[1]); n.value = state[k]; r.value = state[k]; fill(r); render(); });
       fill(r);
+    });
+    // Quick-start presets (e.g. in the page hero) load a scenario into this calculator.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-calc-preset]'), function (b) {
+      if (b.getAttribute('data-calc-bound')) return;
+      b.setAttribute('data-calc-bound', '1');
+      b.addEventListener('click', function () {
+        var v = { marketing: b.getAttribute('data-mk'), utility: b.getAttribute('data-ut'), agents: b.getAttribute('data-ag') };
+        ['marketing', 'utility', 'agents'].forEach(function (k) {
+          var lim = LIMITS[k];
+          state[k] = clamp(v[k], lim[0], lim[1]);
+          ranges[k].value = state[k]; nums[k].value = state[k]; fill(ranges[k]);
+        });
+        render();
+        var cards = el.querySelector('.calc-cards');
+        if (cards && cards.getBoundingClientRect().top > window.innerHeight - 160) {
+          var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
     });
     Array.prototype.forEach.call(el.querySelectorAll('[data-region]'), function (b) {
       b.addEventListener('click', function () { region = b.getAttribute('data-region'); render(); });
