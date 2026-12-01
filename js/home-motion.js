@@ -97,3 +97,84 @@
   hero.classList.add('is-live');
   measure();
 })();
+
+/* =====================================================================
+   Home · Features: scroll-driven one-by-one 3D showcase
+   ---------------------------------------------------------------------
+   Pinned mode (CSS: min-width 900px, min-height 620px, motion allowed):
+   the section is a 320vh track; scroll progress p (0 → 1) is split into
+   five equal steps. The active step sets data-active on the section and
+   data-state (past / active / next) on each panel and 3D assembly; CSS
+   transitions do the 3D swap. --s (progress inside the step) gently turns
+   the active assembly, and --f fills each step tab. Tabs jump to a step.
+   Otherwise every feature is shown stacked and tabs scroll to its card.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var sec = document.querySelector('[data-hf]');
+  if (!sec || !window.matchMedia) return;
+  var N = 5;
+  var tabs = Array.prototype.slice.call(sec.querySelectorAll('[data-hf-tab]'));
+  var panels = Array.prototype.slice.call(sec.querySelectorAll('.hf-panel'));
+  var asms = Array.prototype.slice.call(sec.querySelectorAll('.hf-asm'));
+  var pinned = window.matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var active = -1, raf = 0, target = 0, cur = 0;
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function state(k, i) { return k < i ? 'past' : k === i ? 'active' : 'next'; }
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    sec.setAttribute('data-active', String(i));
+    panels.forEach(function (el, k) { el.setAttribute('data-state', state(k, i)); });
+    asms.forEach(function (el, k) { el.setAttribute('data-state', state(k, i)); });
+    tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+  }
+  function progress() {
+    var r = sec.getBoundingClientRect();
+    return clamp(-r.top / Math.max(1, r.height - window.innerHeight), 0, 1);
+  }
+  function paint(p) {
+    var x = p * N, i = Math.min(N - 1, Math.floor(x));
+    sec.style.setProperty('--s', clamp(x - i, 0, 1).toFixed(3));
+    tabs.forEach(function (t, k) { t.style.setProperty('--f', clamp(x - k, 0, 1).toFixed(3)); });
+  }
+  function tick() {
+    raf = 0;
+    var d = target - cur;
+    if (Math.abs(d) > 0.0005) { cur += d * 0.2; raf = requestAnimationFrame(tick); } else cur = target;
+    paint(cur);
+  }
+  function measure() {
+    if (!pinned.matches) return;
+    target = progress();
+    setActive(Math.min(N - 1, Math.floor(target * N)));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function reset() {
+    // stacked mode: every feature is visible; CSS ignores the step states
+    sec.style.removeProperty('--s');
+    tabs.forEach(function (t) { t.style.removeProperty('--f'); });
+    measure();
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      var smooth = reduce.matches ? 'auto' : 'smooth';
+      if (pinned.matches) {
+        var r = sec.getBoundingClientRect();
+        var top = window.pageYOffset + r.top;
+        var travel = Math.max(0, r.height - window.innerHeight);
+        window.scrollTo({ top: Math.round(top + travel * ((i + 0.5) / N)), behavior: smooth });
+      } else if (panels[i]) {
+        panels[i].scrollIntoView({ behavior: smooth, block: 'start' });
+      }
+    });
+  });
+  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('resize', measure, { passive: true });
+  if (pinned.addEventListener) pinned.addEventListener('change', reset);
+  setActive(0);
+  measure();
+})();
