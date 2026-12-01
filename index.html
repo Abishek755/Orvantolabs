@@ -317,7 +317,8 @@
 
   <main id="main">
     <!-- ============ HERO: scroll-choreographed 3D workspace (js/home-motion.js) ============ -->
-    <section class="hm-hero" aria-labelledby="hero-title">
+    <section class="hm-hero" aria-labelledby="hero-title" data-home-hero>
+      <div class="hm-sticky">
       <div class="container hm-hero-grid">
         <div class="hm-copy">
           <span class="hm-pill">Official Meta Cloud API · 0% Message Markup</span>
@@ -355,28 +356,12 @@
               </div>
             </div>
             <span class="hm-layer hm-chip hm-chip-markup" aria-hidden="true"><i></i>0% Meta Markup</span>
-            <span class="hm-layer hm-chip hm-chip-call" aria-hidden="true"><svg class="hm-wa" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.3 6.3 0 0 0-5.4 9.6L1.7 14.4l3.3-.9A6.3 6.3 0 1 0 8 1.6z" fill="currentColor"/><path d="M5.9 5.2c.2-.3.4-.3.6-.3h.4c.1 0 .3 0 .4.3l.6 1.3c0 .1.1.3 0 .4l-.3.5c-.1.1-.1.3 0 .4.3.6.9 1.2 1.6 1.5.1.1.3.1.4 0l.4-.5c.1-.1.3-.2.4-.1l1.3.6c.2.1.2.2.2.4 0 .5-.3 1.1-.9 1.2-.6.2-1.6 0-2.9-.8-1-.7-1.7-1.6-2-2.4-.3-.8-.2-1.6.4-2.1z" fill="#fff"/></svg>WhatsApp Call · <b>03:42</b></span>
+            <span class="hm-layer hm-chip hm-chip-call" aria-hidden="true"><svg class="hm-wa" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.3 6.3 0 0 0-5.4 9.6L1.7 14.4l3.3-.9A6.3 6.3 0 1 0 8 1.6z" fill="currentColor"/><path d="M5.9 5.2c.2-.3.4-.3.6-.3h.4c.1 0 .3 0 .4.3l.6 1.3c0 .1.1.3 0 .4l-.3.5c-.1.1-.1.3 0 .4.3.6.9 1.2 1.6 1.5.1.1.3.1.4 0l.4-.5c.1-.1.3-.2.4-.1l1.3.6c.2.1.2.2.2.4 0 .5-.3 1.1-.9 1.2-.6.2-1.6 0-2.9-.8-1-.7-1.7-1.6-2-2.4-.3-.8-.2-1.6.4-2.1z" fill="#fff"/></svg>WhatsApp Call · <b>03:42</b><span class="hm-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
             <span class="hm-layer hm-chip hm-chip-pdf" aria-hidden="true"><span class="hm-pdf">PDF</span><span><b>Quote PDF</b><small>Read <svg class="hm-ticks" viewBox="0 0 18 11" fill="none" aria-hidden="true"><path d="M1 6l3 3 6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.6L8 9l6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></small></span></span>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ============ 1 · DEMO (dark theater) ============ -->
-    <section class="hm-band hm-dark" id="demo" aria-labelledby="demo-title">
-      <div class="container hm-demo">
-        <div class="hm-demo-copy">
-          <h2 id="demo-title">See Vanto Connect inside Zoho CRM in 42 seconds.</h2>
-          <ol class="hm-stamps">
-            <li><span>0:00</span>Native Zoho CRM Inbox</li>
-            <li><span>0:14</span>AI Bots &amp; Voice Calling</li>
-            <li><span>0:28</span>1-Click CRM Quotes &amp; 0% Markup</li>
-          </ol>
-          <a class="hm-link hm-link-light" href="/features">Explore All Features <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <div class="video-frame hm-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/kJffe9H-tyA?rel=0" title="Vanto Connect - Official Meta WhatsApp Cloud API for Zoho CRM Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
+      <span class="hm-cue" aria-hidden="true">Scroll to explore <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
     </section>
 
@@ -453,6 +438,24 @@
         <p class="hm-plans-note">Meta’s message charges are billed to you directly by Meta, with 0% markup. Applicable taxes may be added at checkout.</p>
       </div>
     </section>
+    <!-- ============ 5b · DEMO (dark theater) ============ -->
+    <section class="hm-band hm-dark" id="demo" aria-labelledby="demo-title">
+      <div class="container hm-demo">
+        <div class="hm-demo-copy">
+          <h2 id="demo-title">See Vanto Connect inside Zoho CRM in 42 seconds.</h2>
+          <ol class="hm-stamps">
+            <li><span>0:00</span>Native Zoho CRM Inbox</li>
+            <li><span>0:14</span>AI Bots &amp; Voice Calling</li>
+            <li><span>0:28</span>1-Click CRM Quotes &amp; 0% Markup</li>
+          </ol>
+          <a class="hm-link hm-link-light" href="/features">Explore All Features <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="video-frame hm-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/kJffe9H-tyA?rel=0" title="Vanto Connect - Official Meta WhatsApp Cloud API for Zoho CRM Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
     <section class="hm-band hm-close-wrap" aria-labelledby="close-title">
       <div class="container">
         <div class="hm-close">
