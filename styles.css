@@ -1974,10 +1974,10 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
 
 /* feature copy */
 .hf-panel { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; min-width: 0; }
-.hf-kicker { font: 700 11.5px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-ink); }
 .hf-panel h3 { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; max-width: 22ch; }
 .hf-panel p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 50ch; }
-.hf-plan { align-self: flex-start; padding: 6px 11px; border-radius: 999px; background: var(--tint); border: 1px solid var(--acc); color: var(--acc-ink); font: 600 12px/1.2 var(--font-body); }
+.hf-panel .hf-plan { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.45; color: #334155; }
+.hf-plan-ic { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--acc-ink); }
 .hf-ctas { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 4px; }
 .hf-cta { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; background: var(--btn); color: #FFFFFF; font: 600 14px/1 var(--font-body); text-decoration: none; box-shadow: 0 12px 24px -14px var(--btn); transition: filter .2s ease, transform .2s ease; }
 .hf-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -2056,7 +2056,7 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
 .hf-bot { align-self: flex-start; background: #FFFFFF; border-top-left-radius: 3px; border-left: 3px solid #0D9488; }
 .hf-bot em { display: block; margin-bottom: 2px; font: 600 9.5px/1.2 var(--font-mono); font-style: normal; color: #0F766E; }
 .hf-user { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 3px; }
-.hf-a2 .hf-mid { right: 0; top: 40%; width: 52%; --z: 55px; }
+.hf-a2 .hf-mid { right: 1.5%; top: 40%; width: 52%; --z: 55px; }
 .hf-sync { display: grid; gap: 7px; padding: 12px; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25), 0 30px 50px -28px rgba(15, 23, 42, 0.5); }
 .hf-sync-h { display: flex; align-items: center; gap: 6px; font: 700 10px/1.2 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: #0F766E; }
 .hf-sync-f { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 8px; background: #F0FDFA; font-size: 11.5px; }
@@ -2176,4 +2176,36 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
   .hf-l { will-change: transform; transition: none;
     transform: translate3d(0, calc(var(--u, 0) * var(--par, 0px)), calc(var(--z) * (0.35 + 0.65 * var(--m)))); }
   .hf .hf-asm .hf-pop1, .hf .hf-asm .hf-pop2 { opacity: clamp(0, calc(var(--a) * 1.6 - 0.6), 1); }
+}
+
+/* Features showcase — wider stage and larger scale on desktop (this section only; other sections keep 1120px) */
+@media (min-width: 1024px) {
+  .hf .container { max-width: 1320px; padding-inline: 32px; }
+  .hf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 48px; }
+  .hf-head h2 { font-size: 2.15rem; max-width: 24ch; }
+  .hf-panel h3 { font-size: 1.65rem; }
+  .hf-panel p { font-size: 1.02rem; }
+  .hf-asm { height: 420px; }
+  /* larger card typography + richer shadows */
+  .hf-card { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 44px 70px -34px rgba(15, 23, 42, 0.5); }
+  .hf-pill { font-size: 13.5px; padding: 10px 15px; box-shadow: 0 22px 40px -18px rgba(15, 23, 42, 0.45); }
+  .hf-bar { height: 30px; font-size: 12px; }
+  .hf-rec-t b { font-size: 14.5px; } .hf-rec-t small { font-size: 12px; }
+  .hf-av { width: 34px; height: 34px; font-size: 11.5px; } .hf-av-sm { width: 24px; height: 24px; font-size: 9px; }
+  .hf-fields div { font-size: 12.5px; padding: 7px 9px; }
+  .hf-mb { font-size: 13px; }
+  .hf-chat-h { font-size: 13px; }
+  .hf-acts b { font-size: 12.5px; } .hf-acts small { font-size: 11.5px; }
+  .hf-ph-name { font-size: 13.5px; } .hf-ph-live { font-size: 11.5px; }
+  .hf-sync-f { font-size: 12.5px; padding: 8px 10px; } .hf-sync-h { font-size: 10.5px; }
+  .hf-stages li { font-size: 12px; } .hf-related { font-size: 12.5px; }
+  .hf-pdf-t b { font-size: 13px; } .hf-pdf-t small { font-size: 11.5px; } .hf-docmsg { font-size: 12.5px; }
+  .hf-camp-h b { font-size: 15.5px; } .hf-camp-h small { font-size: 12px; } .hf-camp-s b { font-size: 17px; } .hf-camp-s small { font-size: 11.5px; }
+  .hf-ad, .hf-lead { font-size: 12px; }
+}
+/* roomier step tabs when the tab row is wide enough */
+@container (min-width: 520px) { .hf-tab { padding: 11px 12px 13px; } .hf-tab-n { font-size: 11.5px; } .hf-tab-l { font-size: 13.5px; } }
+/* pinned stage: taller 3D stage on desktop */
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .hf-stage3d { height: clamp(410px, calc(100vh - var(--nav-space) - 150px), 500px); }
 }
