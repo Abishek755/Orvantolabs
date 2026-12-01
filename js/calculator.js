@@ -24,15 +24,15 @@
     INR: {
       // Meta's direct rates for India, per delivered template message.
       meta: { marketing: 0.8631, utility: 0.1150 },
-      // Typical markup BSP: platform fee + ~20% over Meta (per-message totals).
-      bsp: { fee: 2499, marketing: 1.05, utility: 0.145 },
+      // Typical markup BSP: platform fee (3 agents included) + extra agents + ~20% over Meta (per-message totals).
+      bsp: { fee: 2499, agentsIncluded: 3, agentFee: 500, marketing: 1.05, utility: 0.145 },
       lifetime: 14999
     },
     USD: {
       // Meta's rates vary by country and are identical in every option,
       // so Global totals leave them out and compare platform fee + markup.
       meta: null,
-      bsp: { fee: 49, marketingMarkup: 0.018, utilityMarkup: 0 },
+      bsp: { fee: 49, agentsIncluded: 3, agentFee: 12, marketingMarkup: 0.018, utilityMarkup: 0 },
       lifetime: 650
     }
   };
@@ -111,18 +111,20 @@
     var meta = m * metaM + u * metaU;           // paid to Meta in every option
     var markup = m * markM + u * markU;         // what a markup BSP adds on top
     var plan = pickPlan(plans, a, m, cur);
+    var extraAgents = Math.max(0, a - R.bsp.agentsIncluded);
+    var agentCost = extraAgents * R.bsp.agentFee; // a markup BSP's per-seat charge beyond its included agents
 
-    var bspMonthly = R.bsp.fee + meta + markup;
+    var bspMonthly = R.bsp.fee + agentCost + meta + markup;
     var vantoMonthly = plan.price[cur] + meta;
     var monthlySave = bspMonthly - vantoMonthly;
-    var ltAdvantage = bspMonthly - meta;        // BSP fee + markup avoided each month
+    var ltAdvantage = bspMonthly - meta;        // BSP fee + extra-agent fees + markup avoided each month
     return {
       currency: cur,
       inputs: { marketing: m, utility: u, agents: a },
       metaIncluded: !!R.meta,
-      rates: { metaM: metaM, metaU: metaU, bspM: metaM + markM, bspU: metaU + markU, markM: markM, markU: markU, bspFee: R.bsp.fee },
+      rates: { metaM: metaM, metaU: metaU, bspM: metaM + markM, bspU: metaU + markU, markM: markM, markU: markU, bspFee: R.bsp.fee, agentFee: R.bsp.agentFee, agentsIncluded: R.bsp.agentsIncluded },
       meta: meta,
-      bsp: { fee: R.bsp.fee, markup: markup, monthly: bspMonthly, yearly: bspMonthly * 12 },
+      bsp: { fee: R.bsp.fee, markup: markup, agents: { included: R.bsp.agentsIncluded, extra: extraAgents, fee: R.bsp.agentFee, cost: agentCost }, monthly: bspMonthly, yearly: bspMonthly * 12 },
       monthly: {
         plan: plan, reason: planReason(plans, plan, a, m, cur),
         fee: plan.price[cur], monthly: vantoMonthly, yearly: vantoMonthly * 12,
@@ -267,8 +269,12 @@
       // Typical markup BSP
       setText('bsp-month', M(r.bsp.monthly));
       setText('bsp-year', M(r.bsp.yearly));
+      var ag = r.bsp.agents;
       out('bsp-lines').innerHTML =
         line('Platform fee', M(r.bsp.fee)) +
+        (ag.extra > 0
+          ? line(ag.extra + ' extra agent' + (ag.extra === 1 ? '' : 's') + ' × ' + M(ag.fee), M(ag.cost))
+          : line('0 extra agents (' + ag.included + ' included)', M(0))) +
         (r.metaIncluded
           ? line(N(i.marketing) + ' marketing × ' + M(rt.bspM, 2), M(i.marketing * rt.bspM)) +
             line(N(i.utility) + ' utility × ' + M(rt.bspU, 3), M(i.utility * rt.bspU))
@@ -282,6 +288,7 @@
       setText('vc-year', M(r.monthly.yearly));
       out('vc-lines').innerHTML =
         line(esc(plan.name) + ' plan', M(r.monthly.fee)) +
+        line('Agent seats included (' + (plan.seats === null ? 'Unlimited seats' : plan.seats + ' seats') + ')', M(0)) +
         (r.metaIncluded
           ? line(N(i.marketing) + ' marketing × ' + M(rt.metaM, 4), M(i.marketing * rt.metaM)) +
             line(N(i.utility) + ' utility × ' + M(rt.metaU, 4), M(i.utility * rt.metaU))
@@ -310,8 +317,8 @@
 
       // Fine print
       setText('fine', r.metaIncluded
-        ? 'Estimates, excluding taxes. Meta direct rates (India): ' + M(rt.metaM, 4) + ' per marketing and ' + M(rt.metaU, 4) + ' per utility message; Meta revises its rate card from time to time. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee plus about 20% over Meta’s rate (' + M(rt.bspM, 2) + ' marketing, ' + M(rt.bspU, 3) + ' utility). Every provider prices differently, so check yours.'
-        : '*Meta’s per-message rates vary by country and are identical in every option, so they’re left out of these totals. Estimates, excluding taxes. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee plus about ' + M(rt.markM, 3) + ' markup per marketing message; utility markups aren’t counted, so real savings may be higher. Every provider prices differently, so check yours.');
+        ? 'Estimates, excluding taxes. Meta direct rates (India): ' + M(rt.metaM, 4) + ' per marketing and ' + M(rt.metaU, 4) + ' per utility message; Meta revises its rate card from time to time. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee with ' + rt.agentsIncluded + ' agents included, ' + M(rt.agentFee) + ' per extra agent a month, and about 20% over Meta’s rate (' + M(rt.bspM, 2) + ' marketing, ' + M(rt.bspU, 3) + ' utility). Every provider prices differently, so check yours.'
+        : '*Meta’s per-message rates vary by country and are identical in every option, so they’re left out of these totals. Estimates, excluding taxes. The markup BSP is an illustrative typical setup — ' + M(rt.bspFee) + '/mo platform fee with ' + rt.agentsIncluded + ' agents included, ' + M(rt.agentFee) + ' per extra agent a month, and about ' + M(rt.markM, 3) + ' markup per marketing message; utility markups aren’t counted, so real savings may be higher. Every provider prices differently, so check yours.');
 
       // CTA carries the scenario into the contact form
       out('cta').setAttribute('href', 'contact.html?plan=setup&r=' + (cur === 'INR' ? 'IN' : 'GL') + '&mk=' + i.marketing + '&ut=' + i.utility + '&ag=' + i.agents);

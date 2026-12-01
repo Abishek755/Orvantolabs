@@ -1125,7 +1125,7 @@ html.js .calc-noscript { display: none; }
 /* ---------- Pricing page (/pricing only — scoped to body.page-pricing) ---------- */
 .page-pricing .eyebrow::before { display: none; }
 /* Header: copy left, layered perspective highlight card right */
-.pricing-hero {
+.pricing-hero, .calc-hero {
   padding: calc(var(--nav-space) + clamp(20px, 2.6vw, 32px)) 0 clamp(20px, 2.4vw, 28px); overflow: hidden;
   background:
     radial-gradient(42% 70% at 8% 0%, rgba(16, 185, 129, 0.12), transparent 70%),
@@ -1133,8 +1133,8 @@ html.js .calc-noscript { display: none; }
     linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 50%, #F8FAFC 100%);
   border-bottom: 1px solid #E2E8F0;
 }
-.pricing-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.pricing-hero h1 { margin-top: 0; }
+.pricing-hero-grid, .calc-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.pricing-hero h1, .calc-hero h1 { margin-top: 0; }
 .iso { perspective: 1400px; display: flex; justify-content: center; }
 .iso-stack { position: relative; width: 100%; max-width: 420px; height: 214px; transform-style: preserve-3d; transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg); }
 .iso-card { position: absolute; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 22px 40px -24px rgba(15, 23, 42, 0.35); }
@@ -1157,7 +1157,7 @@ html.js .calc-noscript { display: none; }
   @keyframes iso-float { 0%, 100% { transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg) translateY(0); } 50% { transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg) translateY(-5px); } }
 }
 @media (max-width: 900px) {
-  .pricing-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pricing-hero-grid, .calc-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .iso { perspective: none; justify-content: flex-start; }
   .iso-stack { animation: none; transform: none; height: auto; max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .iso-card { position: static; width: auto; transform: none; padding: 10px 12px; gap: 6px; box-shadow: var(--shadow-1); }
@@ -1210,3 +1210,20 @@ html.js .calc-noscript { display: none; }
 .page-pricing .launch-perks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; line-height: 1.4; color: var(--on-dark-2); }
 .page-pricing .launch-perks svg { width: 16px; height: 16px; margin-top: 1px; color: var(--emerald-400); }
 .page-pricing .launch-option .term + .launch-perks { margin-top: 12px; }
+
+/* ---------- Calculator page (/calculator only) ---------- */
+.page-calculator .eyebrow::before { display: none; }
+.calc-hero .page-hero-copy, .calc-hero-copy { min-width: 0; }
+.calc-hero .meta-row { margin-top: 14px; }
+.iso-rates { font: 600 13px/1.35 var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.iso-note { font-size: 11.5px; line-height: 1.3; color: var(--ink-3); }
+@media (min-width: 901px) {
+  .calc-hero .iso-stack { height: 262px; }
+  .calc-hero .iso-back { width: 86%; }
+  .calc-hero .iso-mid { top: 64px; left: 4%; width: 80%; }
+  .calc-hero .iso-front { top: 152px; left: 42%; width: 56%; }
+}
+@media (max-width: 900px) {
+  .calc-hero .iso-rates { font-size: 11.5px; }
+  .calc-hero .iso-note { display: none; }
+}
