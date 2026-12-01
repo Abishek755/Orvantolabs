@@ -183,11 +183,12 @@ code, .mono { font-family: var(--font-mono); }
 /* Right: status badge + primary CTA */
 .nav-actions { display: flex; align-items: center; gap: 10px; justify-self: end; }
 .nav-badge {
-  display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border-radius: 999px;
-  font: 500 var(--fs-xs)/1 var(--font-body); color: var(--emerald-800); white-space: nowrap;
-  background: var(--emerald-tint); border: 1px solid rgba(16, 185, 129, 0.25);
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 8px; border-radius: 999px;
+  font: 500 12.5px/1 var(--font-body); color: var(--ink-3); white-space: nowrap;
+  background: #FFFFFF; border: 1px solid #CBD5E1; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
-.nav-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+.nav-badge-mark { width: 16px; height: 16px; flex: none; display: block; }
+.nav-badge b { font: 700 12.5px/1 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
 .nav-cta { --h: 34px; padding: 0 12px; font-size: 13.5px; border-radius: 7px; }
 .nav-toggle {
   display: none; width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line);
@@ -1124,7 +1125,14 @@ html.js .calc-noscript { display: none; }
 /* ---------- Pricing page (/pricing only — scoped to body.page-pricing) ---------- */
 .page-pricing .eyebrow::before { display: none; }
 /* Header: copy left, layered perspective highlight card right */
-.pricing-hero { padding: calc(var(--nav-space) + clamp(20px, 2.6vw, 32px)) 0 clamp(20px, 2.4vw, 28px); overflow: hidden; }
+.pricing-hero {
+  padding: calc(var(--nav-space) + clamp(20px, 2.6vw, 32px)) 0 clamp(20px, 2.4vw, 28px); overflow: hidden;
+  background:
+    radial-gradient(42% 70% at 8% 0%, rgba(16, 185, 129, 0.12), transparent 70%),
+    radial-gradient(40% 80% at 88% 30%, rgba(14, 165, 233, 0.11), transparent 70%),
+    linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 50%, #F8FAFC 100%);
+  border-bottom: 1px solid #E2E8F0;
+}
 .pricing-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .pricing-hero h1 { margin-top: 0; }
 .iso { perspective: 1400px; display: flex; justify-content: center; }
