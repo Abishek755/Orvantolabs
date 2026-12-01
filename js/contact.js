@@ -1,5 +1,6 @@
 /* Contact form: preselects the plan from ?plan= (letters only, matched
-   against known <option data-plan>s) and submits to Formspree via fetch. */
+   against known <option data-plan>s) and submits to the Google Apps Script
+   web app via fetch (no-cors). */
 (function () {
   var form = document.getElementById('contactForm');
   var btn = document.getElementById('submitBtn');
@@ -41,34 +42,64 @@
     msg.value = 'Hi, I’d like to request Founding Lifetime Access for our Zoho CRM workspace.\n\nCompany:\nZoho CRM edition:\nNumber of Zoho CRM users:\n';
   }
 
-  function showError(msg) {
-    status.textContent = msg;
+  // Submissions go to the Google Apps Script web app. It does not return CORS headers, so the
+  // request is sent "no-cors": the response is opaque, and a resolved fetch means it was delivered.
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby93G7udy4EDmtRfGKuNWSk-CBEnEqQb5YOSJbX9GLayPNKchkK9daFGUgiku96357B/exec";
+  var MAILTO = 'info@orvantolabs.in';
+
+  function showError(text) {
+    status.textContent = '';
+    status.appendChild(document.createTextNode(text + ' You can also email us at '));
+    var a = document.createElement('a');
+    a.className = 'text-link';
+    a.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Vanto Connect enquiry') + '&body=' + encodeURIComponent((msg && msg.value) || '');
+    a.textContent = MAILTO;
+    status.appendChild(a);
+    status.appendChild(document.createTextNode('.'));
     status.className = 'form-status err';
   }
+  function val(name) { var el = form.elements[name]; return el ? String(el.value || '').trim() : ''; }
+  // "Company:" line from the pre-filled message, if the visitor filled it in
+  function companyFromMessage(text) { var m = /^Company:[ \t]*(.+)$/m.exec(text || ''); return m ? m[1].trim() : ''; }
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     status.className = 'form-status';
+    status.textContent = '';
     if (!form.checkValidity()) {
       var firstInvalid = form.querySelector(':invalid');
-      showError('Please fill in your name, a valid email address and your message.');
+      status.textContent = 'Please fill in your name, a valid email address and your message.';
+      status.className = 'form-status err';
       if (firstInvalid) firstInvalid.focus();
       return;
     }
+    function done() { form.style.display = 'none'; success.style.display = 'block'; success.focus(); }
+    if (val('_gotcha')) { done(); return; } // bot honeypot: pretend success, send nothing
+
+    var number = val('whatsapp');
+    var payload = {
+      name: val('name'),
+      email: val('email'),
+      phone: number ? (val('country_code') + ' ' + number).trim() : '',
+      company: companyFromMessage(val('message')),
+      industry: val('industry'),
+      plan: val('service'),
+      message: val('message'),
+      page: window.location.pathname + window.location.search,
+      submittedAt: new Date().toISOString()
+    };
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
-      var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-      if (res.ok) {
-        form.style.display = 'none';
-        success.style.display = 'block';
-        success.focus();
-      } else {
-        showError('Something went wrong sending your message. Please try again or email info@orvantolabs.in.');
-        btn.disabled = false; btn.innerHTML = btnHTML;
-      }
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      done();
     } catch (err) {
-      showError('Network error. Please try again or email info@orvantolabs.in.');
+      showError('We couldn’t send your message — please check your connection and try again.');
       btn.disabled = false; btn.innerHTML = btnHTML;
     }
   });
