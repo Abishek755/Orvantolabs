@@ -6,14 +6,16 @@ Pricing (monthly): India (INR) Starter ₹499, Growth ₹1,499, Pro ₹2,499; Gl
 
 ## Product
 
-- [Vanto Connect home](https://orvantolabs.in/): Overview, features, plans, launch offer and FAQ
+- [Vanto Connect home](https://orvantolabs.in/): Overview and the 42-second product demo
+- [Features](https://orvantolabs.in/features): Shared inbox, no-code bots, WebRTC voice calling, Zoho CRM Quotes & Invoices and broadcasts
+- [Business use cases](https://orvantolabs.in/use-cases): Zoho CRM + WhatsApp workflows for six industries
 - [Product demo video (42 seconds)](https://youtu.be/kJffe9H-tyA): Vanto Connect running inside Zoho CRM on the official Meta WhatsApp Cloud API
 - [Full product reference](https://orvantolabs.in/llms-full.txt): Complete features, exact INR/USD pricing, plan limits and detailed Q&As
 
 ## Pricing
 
-- [Plans & pricing](https://orvantolabs.in/#pricing): Starter, Growth and Pro plans, monthly or annual, in INR or USD
-- [Founding Lifetime Access](https://orvantolabs.in/#launch-offer): One-time launch licence, starting at ₹14,999 / $650, for up to 10 Zoho CRM users
+- [Plans & pricing](https://orvantolabs.in/pricing): Starter, Growth and Pro plans, monthly or annual, in INR or USD
+- [Founding Lifetime Access](https://orvantolabs.in/pricing#launch-offer): One-time launch licence, starting at ₹14,999 / $650, for up to 10 Zoho CRM users
 - [Zero-markup savings calculator](https://orvantolabs.in/calculator): Compare a markup-based WhatsApp provider with Vanto Connect and see the Founding Lifetime payback period
 
 ## Legal

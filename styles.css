@@ -1104,3 +1104,19 @@ html.js .calc-noscript { display: none; }
 .uc-side .uc-note { font-size: 12px; color: var(--ink-3); text-align: center; }
 @media (max-width: 900px) { .uc-panel { grid-template-columns: minmax(0, 1fr); } .uc-side { border-left: 0; border-top: 1px solid var(--line); } .uc-thread { min-height: 0; } }
 @media (max-width: 400px) { .uc-side .uc-cta { white-space: normal; height: auto; min-height: 44px; padding-block: 10px; line-height: 1.3; text-align: center; } }
+
+/* ---------- Homepage: demo section + explore strip ---------- */
+.demo-section .demo-video { margin-top: 0; }
+.explore h2 { margin-bottom: 16px; }
+.explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.explore-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.explore-card:hover { border-color: var(--ink); box-shadow: var(--shadow-1); }
+.explore-card .k { font: 600 1.05rem/1.3 var(--font-display); letter-spacing: -0.01em; }
+.explore-card .t { font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+.explore-card .go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px/1 var(--font-body); color: var(--emerald-700); }
+.explore-card .go svg { width: 14px; height: 14px; transition: transform .2s ease; }
+.explore-card:hover .go svg { transform: translateX(2px); }
+@media (max-width: 760px) { .explore-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Wordmark on dark surfaces (footer, 404): keep the white plate so the navy letters stay visible */
+.site-footer .brand-pill, .notfound .brand-pill { padding: 8px 12px; border-radius: 8px; background: #fff; }

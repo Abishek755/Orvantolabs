@@ -2,7 +2,7 @@
 
 > Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM. Teams answer, call, automate and broadcast on WhatsApp without leaving Zoho CRM, and send Zoho CRM Quotes & Invoices as WhatsApp PDFs in one click. Customers bring their own Meta WhatsApp Business Cloud API account (BYOC): Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-01
 Website: https://orvantolabs.in/
 Demo video: https://youtu.be/kJffe9H-tyA
 Savings calculator: https://orvantolabs.in/calculator
