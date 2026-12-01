@@ -339,9 +339,11 @@
     var hash = (location.hash || '').slice(1).replace(/[^a-z-]/g, '');
     if (hash && byId(hash)) {
       select(hash);
-      var go = function () { book.scrollIntoView({ block: 'start' }); };
-      if (document.readyState === 'complete') requestAnimationFrame(go);
-      else window.addEventListener('load', go, { once: true });
+      // Jump like a normal anchor link (a smooth scroll during page load can be interrupted),
+      // now and again once everything has loaded in case fonts or images shift the layout.
+      var go = function () { book.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      requestAnimationFrame(go);
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(go, 0); }, { once: true });
     }
   }
 
