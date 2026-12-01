@@ -181,7 +181,7 @@
         ' data-uc="' + x.id + '" aria-pressed="' + on + '" aria-controls="playbook">' +
         '<span class="ucg-ic">' + ICONS[x.id] + '</span>' +
         '<span class="ucg-t">' + (x.featured ? '<span class="ucg-badge">For any team</span>' : '') + '<b>' + amp(x.name) + '</b><span>' + amp(x.teaser) + '</span></span>' +
-        '<span class="ucg-go">Explore Playbook ' + ARROW + '</span>' +
+        '<span class="ucg-go">See Workflows ' + ARROW + '</span>' +
       '</button>';
     }).join('');
   }
@@ -258,7 +258,7 @@
         '<div class="container">' +
           '<div class="pb-a-head">' +
             '<span class="pb-a-ic">' + ICONS[x.id] + '</span>' +
-            '<div class="pb-a-t"><span class="pb-kicker">Playbook</span><h2 id="playbook-title" tabindex="-1">' + amp(x.name) + '</h2><p>' + amp(x.summary) + '</p></div>' +
+            '<div class="pb-a-t"><h2 id="playbook-title" tabindex="-1">' + amp(x.name) + '</h2><p>' + amp(x.summary) + '</p></div>' +
             '<div class="pb-mods"><span class="pb-mods-k">Zoho CRM modules</span><span class="pb-mods-list">' + x.modules.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</span></div>' +
           '</div>' +
           '<div class="pb-ba">' +
@@ -276,11 +276,11 @@
       // C · features matrix
       '<section class="pb-band pb-c" aria-labelledby="pb-feat-title">' +
         '<div class="container">' +
-          '<h2 id="pb-feat-title">Vanto Connect features in this playbook</h2>' +
+          '<h2 id="pb-feat-title">Vanto Connect features behind these workflows</h2>' +
           '<div class="pb-feats">' + FEATURES.map(function (f, i) {
             return '<div class="pb-feat pb-feat-' + f[0] + '"><span class="pb-feat-ic">' + F_ICONS[f[0]] + '</span><b>' + amp(f[1]) + '</b><span>' + amp(x.feats[i]) + '</span><small>' + f[2] + '</small></div>';
           }).join('') + '</div>' +
-          '<p class="pb-editions">Works with Zoho CRM Standard, Professional, Enterprise, Ultimate, Zoho CRM Plus and Zoho One.</p>' +
+          '<p class="pb-editions">Works with Zoho CRM Standard, Professional, Enterprise, Ultimate, Zoho CRM Plus and Zoho One. <span>(Zoho CRM Quotes &amp; Invoices requires Professional edition or above)</span></p>' +
         '</div>' +
       '</section>' +
       // D · tailored banner
@@ -322,9 +322,11 @@
       }
       if (opts.user) {
         if (history.replaceState) history.replaceState(null, '', '#' + id);
+        // Bring the industry details (header, Without/With Vanto, workflows) into view; the sticky
+        // navbar offset comes from the global scroll-padding-top on <html> in styles.css.
         var h = book.querySelector('#playbook-title');
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (window.innerWidth <= 900) book.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        book.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
         if (h) h.focus({ preventScroll: true });
       }
     }
