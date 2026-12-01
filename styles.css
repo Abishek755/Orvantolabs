@@ -1773,7 +1773,7 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
     rotateX(calc((10deg * (1 - var(--p)) - var(--ty) * 3deg) * var(--rot)))
     rotateZ(calc(-2deg * (1 - var(--p)) * var(--rot)))
     scale(calc(0.94 + 0.09 * var(--p))); }
-.hm-layer { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.hm-layer { position: absolute; transform-style: preserve-3d; will-change: transform, opacity; }
 .hm-back { left: 0; top: 8px; width: 80%; border-radius: 14px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F0;
   box-shadow: 0 40px 70px -40px rgba(15, 23, 42, 0.5); transform: translate3d(0, calc(var(--p) * -12px), calc(-60px + var(--p) * 30px)); }
 .hm-mid { right: 0; top: 132px; width: 60%; border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F0;
@@ -2131,13 +2131,21 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
   .hf-a4 .hf-pop1 { top: auto; bottom: 4%; max-width: 92%; }
 }
 
+/* ambient breathing float (both modes; off with reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .hf-l { animation: hf-float 6s ease-in-out infinite; }
+  .hf-base { --fl: 3px; } .hf-mid { --fl: 5px; animation-delay: -2s; } .hf-pop1 { --fl: 7px; animation-delay: -4s; } .hf-pop2 { --fl: 7px; animation-delay: -1s; }
+  @keyframes hf-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(var(--fl, 4px) * -1); } }
+}
+
 /* pinned one-by-one mode */
 @media (min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .hf { height: 320vh; }
   .hf-sticky { position: sticky; top: var(--nav-space); height: calc(100vh - var(--nav-space)); padding: 0; display: flex; align-items: center; }
   .hf-glows { display: block; }
+  .hf-glows i { opacity: var(--a, 0); transition: none; will-change: opacity; }
   .hf[data-active="0"] .hf-glows i[data-g="0"], .hf[data-active="1"] .hf-glows i[data-g="1"], .hf[data-active="2"] .hf-glows i[data-g="2"],
-  .hf[data-active="3"] .hf-glows i[data-g="3"], .hf[data-active="4"] .hf-glows i[data-g="4"] { opacity: 1; }
+  .hf[data-active="3"] .hf-glows i[data-g="3"], .hf[data-active="4"] .hf-glows i[data-g="4"] { --a: 1; }
   .hf-grid { width: 100%; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 48px; align-items: center; }
   @media (max-width: 1100px) { .hf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; } }
   .hf-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -2149,13 +2157,23 @@ html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { d
   .hf-panel[data-state="active"] { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease .12s, transform .6s cubic-bezier(.2, .7, .2, 1) .12s, visibility 0s; }
   .hf-right { display: block; min-width: 0; }
   .hf-stage3d { display: block; position: relative; height: min(430px, calc(100vh - var(--nav-space) - 120px)); perspective: 1200px; perspective-origin: 50% 40%; transform-style: preserve-3d; }
+  /* Each assembly is driven continuously by js/home-motion.js (no CSS transitions):
+     --a   opacity 0 → 1 (50/50 cross-dissolve across the overlap window around each step boundary)
+     --m   3D motion progress over the same window (cubic-bezier(0.22, 1, 0.36, 1) in JS)
+     --dir -1 while arriving, +1 while leaving; --rise vertical offset while arriving/leaving
+     --u   position inside its own step (-0.5 … 0.5 while active) for turn + layer parallax */
   .hf-asm { position: absolute; inset: 0; height: auto; border: 0; border-radius: 0; overflow: visible; perspective: none; background: none; transform-style: preserve-3d;
-    opacity: 0; visibility: hidden; transform: translate3d(14%, 0, -180px) rotateY(-30deg);
-    transition: opacity .5s ease, transform .85s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .85s; }
-  .hf-asm[data-state="past"] { transform: translate3d(-14%, 0, -180px) rotateY(30deg); }
-  .hf-asm[data-state="active"] { opacity: 1; visibility: visible; transform: none; transition: opacity .55s ease .1s, transform .9s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
-  .hf-asm-in { inset: 0; transform: rotateY(calc(-17deg + var(--s, 0.5) * 12deg)) rotateX(calc(9deg - var(--s, 0.5) * 5deg)); }
-  .hf-l { transition: transform .8s cubic-bezier(.2, .7, .2, 1) .15s, opacity .5s ease .15s; }
-  .hf-asm:not([data-state="active"]) .hf-l { transform: translateZ(0); }
-  .hf-asm:not([data-state="active"]) .hf-pop1, .hf-asm:not([data-state="active"]) .hf-pop2 { opacity: 0; }
+    --a: 0; --m: 0; opacity: var(--a); visibility: visible; will-change: transform, opacity; transition: none;
+    transform: translate3d(0, calc((1 - var(--m)) * var(--rise, 24px)), calc((1 - var(--m)) * -60px)) rotateY(calc((1 - var(--m)) * var(--dir, -1) * 10deg)); }
+  .hf-asm[data-state="active"] { --a: 1; --m: 1; }
+  .hf-asm.is-off { visibility: hidden; }
+  .hf-asm-in { inset: 0; will-change: transform;
+    transform: rotateY(calc(-11deg + var(--u, 0) * 12deg + var(--tx, 0) * 5deg)) rotateX(calc(7deg - var(--u, 0) * 5deg - var(--ty, 0) * 4deg)); }
+  /* three depths per card, spreading out as the card arrives, with differential parallax inside the step */
+  .hf .hf-asm .hf-base { --z: 20px; --par: 8px; }
+  .hf .hf-asm .hf-mid { --z: 48px; --par: -12px; }
+  .hf .hf-asm .hf-pop1, .hf .hf-asm .hf-pop2 { --z: 76px; --par: -24px; }
+  .hf-l { will-change: transform; transition: none;
+    transform: translate3d(0, calc(var(--u, 0) * var(--par, 0px)), calc(var(--z) * (0.35 + 0.65 * var(--m)))); }
+  .hf .hf-asm .hf-pop1, .hf .hf-asm .hf-pop2 { opacity: clamp(0, calc(var(--a) * 1.6 - 0.6), 1); }
 }
