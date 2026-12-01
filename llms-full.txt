@@ -2,7 +2,7 @@
 
 > Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM. Teams answer, call, automate and broadcast on WhatsApp without leaving Zoho CRM, and send Zoho CRM Quotes & Invoices as WhatsApp PDFs in one click. Customers bring their own Meta WhatsApp Business Cloud API account (BYOC): Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 Website: https://orvantolabs.in/
 Demo video: https://youtu.be/kJffe9H-tyA
 Savings calculator: https://orvantolabs.in/calculator
@@ -10,7 +10,7 @@ Contact: info@orvantolabs.in · https://orvantolabs.in/contact
 
 ## Company
 
-Vanto Connect is a product of Orvanto Labs, based in Kovilpatti, Tamil Nadu, India. Orvanto Labs is independent and is not affiliated with, sponsored by or endorsed by Zoho or Meta. Zoho and Zoho CRM are trademarks of Zoho Corporation; WhatsApp and Meta are trademarks of Meta Platforms, Inc.
+Vanto Connect is a product of Orvanto Labs, based in Tamil Nadu, India. Orvanto Labs is independent and is not affiliated with, sponsored by or endorsed by Zoho or Meta. Zoho and Zoho CRM are trademarks of Zoho Corporation; WhatsApp and Meta are trademarks of Meta Platforms, Inc.
 
 ## Product overview
 
@@ -100,9 +100,9 @@ WhatsApp messages are unlimited on every plan (Meta's own charges still apply).
 
 The calculator at https://orvantolabs.in/calculator compares three options for a monthly volume of marketing and utility messages and a team size:
 
-1. A typical markup-based WhatsApp provider (an illustrative assumption, not a quote from any company): a ₹2,499 / $49 monthly platform fee plus about 20% over Meta's rate. In India that is ₹1.05 per marketing and ₹0.145 per utility message; for Global it assumes about $0.018 markup per marketing message.
-2. Vanto Connect monthly: the cheapest plan that fits the team size and monthly marketing (broadcast) volume, plus Meta's direct rates with 0% markup. India rates used: ₹0.8631 per marketing and ₹0.1150 per utility message.
-3. Vanto Connect Founding Lifetime: the one-time price, then only Meta's charges. Payback period = lifetime price ÷ the monthly platform fee and markup avoided.
+1. A typical markup-based WhatsApp provider (an illustrative assumption, not a quote from any company): a ₹2,499 / $49 monthly platform fee that includes 3 agent seats, ₹500 / $12 a month for each extra agent beyond 3, and about 20% over Meta's rate. In India that is ₹1.05 per marketing and ₹0.145 per utility message; for Global it assumes about $0.018 markup per marketing message.
+2. Vanto Connect monthly: the cheapest plan that fits the team size and monthly marketing (broadcast) volume, plus Meta's direct rates with 0% markup. Team seats come in flat tiers (Starter 2, Growth 10, Pro unlimited) with no per-agent fee. India rates used: ₹0.8631 per marketing and ₹0.1150 per utility message.
+3. Vanto Connect Founding Lifetime: the one-time price, then only Meta's charges. Payback period = lifetime price ÷ the monthly platform fee, extra-agent fees and markup avoided.
 
 Meta charges per delivered template message. Service replies are free, and utility templates sent inside an open 24-hour customer-service window are free. Meta's rates vary by country and change from time to time; Global results leave Meta's charge out because it is the same in every option. Results are estimates and exclude taxes.
 
