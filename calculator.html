@@ -172,22 +172,20 @@
           <span>Founding Lifetime from <span class="inr-only"><b>₹14,999</b> or </span><b>$650</b> once</span>
         </div>
         </div>
-        <div class="iso" role="img" aria-label="Meta direct billing, 0% markup, and an example annual saving from the calculator's default scenario">
-          <div class="iso-stack">
-            <div class="iso-card iso-back" aria-hidden="true">
-              <span class="iso-k">Meta direct billing</span>
-              <span class="iso-rates"><span class="inr-only">₹0.8631 / marketing · ₹0.1150 / utility</span><span class="usd-only">Official Meta rates, billed to your WABA</span></span>
-            </div>
-            <div class="iso-card iso-mid" aria-hidden="true">
-              <span class="iso-big">0%</span>
-              <span class="iso-t"><b>Markup</b>Pay Meta directly, never a middleman</span>
-            </div>
-            <div class="iso-card iso-front" aria-hidden="true">
-              <span class="iso-k">Example annual savings</span>
-              <span class="iso-price"><span class="inr-only">₹36,228</span><span class="usd-only">$2,208</span><small>/yr</small></span>
-              <span class="iso-note">Default scenario vs a typical markup BSP</span>
-            </div>
+        <div class="spend-card" data-spend-card data-calc-region aria-labelledby="spend-title">
+          <div class="spend-head"><h2 class="spend-title" id="spend-title">Monthly WhatsApp spend comparison</h2><span class="spend-live"><i aria-hidden="true"></i>Live</span></div>
+          <div class="spend-row is-bsp">
+            <div class="spend-top"><span class="spend-name">Typical markup BSP</span><span class="spend-amt" data-spend="bsp"><span data-cur="INR">₹14,724/mo</span><span data-cur="USD">$253/mo + Meta</span></span></div>
+            <div class="spend-bar" aria-hidden="true"><i data-spend-bar="bsp" style="width:100%"></i></div>
+            <span class="spend-sub" data-spend="bsp-sub"><span data-cur="INR">Platform + 20% markup + extra seats</span><span data-cur="USD">Platform + markup + extra seats</span></span>
           </div>
+          <div class="spend-row is-vc">
+            <div class="spend-top"><span class="spend-name">Vanto Connect</span><span class="spend-amt" data-spend="vc"><span data-cur="INR">₹11,705/mo</span><span data-cur="USD">$69/mo + Meta</span></span></div>
+            <div class="spend-bar" aria-hidden="true"><i data-spend-bar="vc" style="width:80%"></i></div>
+            <span class="spend-sub">0% markup · Flat seat tiers</span>
+          </div>
+          <p class="spend-badge" data-spend="badge"><span data-cur="INR">Save ₹36,228/yr · 2.7 mo Lifetime payback</span><span data-cur="USD">Save $2,208/yr · 2.6 mo Lifetime payback</span></p>
+          <p class="spend-note" data-spend="note">Default scenario: 10,000 marketing · 5,000 utility · 5 agents. Move the sliders below.</p>
         </div>
       </div>
     </section>
@@ -200,57 +198,60 @@
       </div>
     </section>
 
-    <section class="section section-paper hairline-top" id="method" aria-labelledby="method-title">
-      <div class="container method-grid">
-        <div>
-          <h2 id="method-title" class="display-lg section-title-gap">Same Meta messages. No markup on top.</h2>
-          <ol class="method-list">
-            <li><span class="k">01</span><span><b>Meta charges per delivered template message.</b> Marketing and utility templates are billed by Meta at its official rate for the recipient’s country. Service replies — and utility templates sent inside an open 24-hour customer-service window — are free.</span></li>
-            <li><span class="k">02</span><span><b>A markup provider resells those messages.</b> It adds a monthly platform fee, per-agent seat fees and a per-message markup over Meta’s rate. The calculator assumes a typical setup: about 20% over Meta, plus a <span class="inr-only">₹2,499 or </span>$49 monthly fee that includes 3 agents and <span class="inr-only">₹500 or </span>$12 a month for each extra agent.</span></li>
-            <li><span class="k">03</span><span><b>Vanto Connect uses your own Meta account.</b> Meta bills you directly at its official rates and Vanto Connect adds 0% markup — you pay only your plan.</span></li>
-            <li><span class="k">04</span><span><b>Your plan is picked for you.</b> The calculator uses the cheapest Vanto Connect plan that fits your team size and your monthly marketing volume (broadcast contacts).</span></li>
-            <li><span class="k">05</span><span><b>Payback = lifetime price ÷ monthly savings.</b> Founding Lifetime replaces the platform fee, extra-agent fees and the markup with one payment; the payback period is how many months of those savings it takes to cover it.</span></li>
-          </ol>
+    <section class="section section-paper hairline-top" id="method" aria-labelledby="method-title" data-calc-region>
+      <div class="container">
+        <h2 id="method-title" class="display-lg">Why Vanto Connect costs less</h2>
+        <div class="why-grid">
+          <article class="why-card why-emerald">
+            <span class="why-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="6" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>1. Direct Meta Rates (0% Markup)</h3>
+            <p>Pay Meta directly on your own WABA. Customer replies and utility templates inside the 24-hour window are free.</p>
+            <span class="why-pill"><span data-cur="INR">₹0.8631 Marketing · ₹0.1150 Utility</span><span data-cur="USD">$0 markup on Meta rates</span></span>
+          </article>
+          <article class="why-card why-sky">
+            <span class="why-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 16c.6-2.6 2.4-4 4.7-4s4.1 1.4 4.7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="7.6" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M13.6 11.7c1.9 0 3.2 1.1 3.7 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <h3>2. Flat Team Seat Tiers</h3>
+            <p>A typical markup BSP charges <span data-cur="INR">₹500</span><span data-cur="USD">$12</span> a month per extra agent after 3 seats. Vanto Connect plans include team seats at a flat price.</p>
+            <span class="why-pill">Starter: 2 · Growth: 10 · Pro: Unlimited</span>
+          </article>
+          <article class="why-card why-amber">
+            <span class="why-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14" stroke="currentColor" stroke-width="1.6"/><path d="M6 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <h3>3. One-Time Lifetime Option</h3>
+            <p>Replace monthly plan fees with a single payment, and keep 0% markup on Meta rates.</p>
+            <span class="why-pill"><span data-cur="INR">From ₹14,999 one-time</span><span data-cur="USD">From $650 one-time</span></span>
+          </article>
         </div>
-        <div>
-          <div class="table-scroll inr-only">
-            <table class="rate-table">
-              <caption>India (INR) · rates used</caption>
-              <thead><tr><th scope="col">Item</th><th scope="col" class="num">Meta direct</th><th scope="col" class="num">Typical markup provider</th><th scope="col" class="num">Vanto Connect</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Marketing message</th><td class="num">₹0.8631</td><td class="num">₹1.05</td><td class="num">₹0.8631</td></tr>
-                <tr><th scope="row">Utility message</th><td class="num">₹0.1150</td><td class="num">₹0.145</td><td class="num">₹0.1150</td></tr>
-                <tr><th scope="row">Platform fee</th><td class="num">—</td><td class="num">₹2,499/mo (3 agents)</td><td class="num">from ₹499/mo</td></tr>
-                <tr><th scope="row">Each extra agent</th><td class="num">—</td><td class="num">₹500/mo</td><td class="num">₹0 (in plan seats)</td></tr>
-                <tr><th scope="row">Founding Lifetime</th><td class="num">—</td><td class="num">—</td><td class="num">from ₹14,999 once</td></tr>
-              </tbody>
-            </table>
+
+        <div class="rate-card">
+          <div class="rate-card-head">
+            <h3>Rates used by the calculator</h3>
+            <span class="rate-region"><span data-cur="INR">India · ₹ INR</span><span data-cur="USD">Global · $ USD</span></span>
           </div>
           <div class="table-scroll">
-            <table class="rate-table">
-              <caption>Global (USD) · rates used</caption>
-              <thead><tr><th scope="col">Item</th><th scope="col" class="num">Typical markup provider</th><th scope="col" class="num">Vanto Connect</th></tr></thead>
+            <table class="rate-table rate-compare" data-cur="INR">
+              <caption class="sr-only">India (INR) rates used by the calculator</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="num col-bsp">Typical markup BSP</th><th scope="col" class="num col-vc">Vanto Connect</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Marketing message</th><td class="num">₹1.05</td><td class="num">₹0.8631 <small>Meta direct</small></td></tr>
+                <tr><th scope="row">Utility message</th><td class="num">₹0.145</td><td class="num">₹0.1150 <small>Meta direct</small></td></tr>
+                <tr><th scope="row">Platform fee</th><td class="num">₹2,499/mo <small>3 agents</small></td><td class="num">from ₹499/mo</td></tr>
+                <tr><th scope="row">Each extra agent</th><td class="num">₹500/mo</td><td class="num">₹0 <small>in plan seats</small></td></tr>
+                <tr><th scope="row">Founding Lifetime</th><td class="num">—</td><td class="num">from ₹14,999 once</td></tr>
+              </tbody>
+            </table>
+            <table class="rate-table rate-compare" data-cur="USD">
+              <caption class="sr-only">Global (USD) rates used by the calculator</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="num col-bsp">Typical markup BSP</th><th scope="col" class="num col-vc">Vanto Connect</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Meta message charges</th><td class="num">Meta rate + markup</td><td class="num">Meta rate, 0% markup</td></tr>
                 <tr><th scope="row">Marketing markup</th><td class="num">≈ $0.018 / message</td><td class="num">$0</td></tr>
-                <tr><th scope="row">Platform fee</th><td class="num">$49/mo (3 agents)</td><td class="num">from $25/mo</td></tr>
-                <tr><th scope="row">Each extra agent</th><td class="num">$12/mo</td><td class="num">$0 (in plan seats)</td></tr>
+                <tr><th scope="row">Platform fee</th><td class="num">$49/mo <small>3 agents</small></td><td class="num">from $25/mo</td></tr>
+                <tr><th scope="row">Each extra agent</th><td class="num">$12/mo</td><td class="num">$0 <small>in plan seats</small></td></tr>
                 <tr><th scope="row">Founding Lifetime</th><td class="num">—</td><td class="num">from $650 once</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="table-scroll">
-            <table class="rate-table">
-              <caption>Vanto Connect monthly plans</caption>
-              <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Team seats</th><th scope="col" class="num">Broadcast contacts / mo</th><th scope="col" class="num inr-only">India</th><th scope="col" class="num">Global</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Starter</th><td class="num">2</td><td class="num">250</td><td class="num inr-only">₹499/mo</td><td class="num">$25/mo</td></tr>
-                <tr><th scope="row">Growth</th><td class="num">10</td><td class="num">5,000</td><td class="num inr-only">₹1,499/mo</td><td class="num">$49/mo</td></tr>
-                <tr><th scope="row">Pro</th><td class="num">Unlimited</td><td class="num">Unlimited</td><td class="num inr-only">₹2,499/mo</td><td class="num">$69/mo</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="calc-fine method-note">Results are estimates and exclude taxes. Meta revises its rate card from time to time, and every provider prices differently — the markup provider is an illustrative typical setup, not a quote from any company. Global totals leave out Meta’s own per-message charge because it varies by country and is the same in every option. Founding Lifetime is a limited launch offer for the first 50 workspaces, arranged as a custom deal for up to 10 Zoho CRM users. See <a class="text-link" href="/pricing">plans &amp; pricing</a>.</p>
+          <p class="calc-fine rate-note">Estimates, excluding taxes. The markup BSP is an illustrative typical setup, not a quote from any company. Meta revises its rates from time to time<span data-cur="USD">, and Global totals leave out Meta’s own per-message charge because it varies by country and is the same in every option</span>. Founding Lifetime is a limited launch offer for the first 50 workspaces, a custom deal for up to 10 Zoho CRM users. See <a class="text-link" href="/pricing">plans &amp; pricing</a>.</p>
         </div>
       </div>
     </section>

@@ -1215,15 +1215,58 @@ html.js .calc-noscript { display: none; }
 .page-calculator .eyebrow::before { display: none; }
 .calc-hero .page-hero-copy, .calc-hero-copy { min-width: 0; }
 .calc-hero .meta-row { margin-top: 14px; }
-.iso-rates { font: 600 13px/1.35 var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.iso-note { font-size: 11.5px; line-height: 1.3; color: var(--ink-3); }
-@media (min-width: 901px) {
-  .calc-hero .iso-stack { height: 262px; }
-  .calc-hero .iso-back { width: 86%; }
-  .calc-hero .iso-mid { top: 64px; left: 4%; width: 80%; }
-  .calc-hero .iso-front { top: 152px; left: 42%; width: 56%; }
-}
-@media (max-width: 900px) {
-  .calc-hero .iso-rates { font-size: 11.5px; }
-  .calc-hero .iso-note { display: none; }
+/* Hero: flat monthly spend comparison, driven live by js/calculator.js */
+.spend-card { padding: 18px 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 36px -24px rgba(15, 23, 42, 0.3); display: grid; gap: 14px; min-width: 0; }
+.spend-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.spend-title { font: 600 14.5px/1.3 var(--font-display); letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.spend-live { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--emerald-700); }
+.spend-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+.spend-row { display: grid; gap: 6px; }
+.spend-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.spend-name { font: 600 13px/1.3 var(--font-body); color: var(--ink-2); }
+.spend-amt { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.spend-bar { height: 10px; border-radius: 999px; overflow: hidden; }
+.spend-bar i { display: block; height: 100%; border-radius: inherit; transition: width .35s ease; }
+.is-bsp .spend-bar { background: #FEE2E2; } .is-bsp .spend-bar i { background: #DC2626; }
+.is-vc .spend-bar { background: #D1FAE5; } .is-vc .spend-bar i { background: #10B981; }
+.spend-sub { font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+.spend-badge { margin: 2px 0 0; padding: 10px 12px; border-radius: 10px; background: #047857; color: #FFFFFF; font: 700 13.5px/1.35 var(--font-display); letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
+.spend-note { margin: -6px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .spend-bar i { transition: none; } }
+
+/* Region switching for the hero chart and rate card (set by js/calculator.js; India shows ₹ before it runs) */
+html[data-geo="IN"] [data-calc-region]:not([data-currency]) [data-cur="USD"] { display: none; }
+
+/* Why Vanto Connect costs less: colour-coded cards */
+#method h2 { margin: 0; }
+.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.why-card { --acc: #10B981; --acc-ink: #047857; --tint: #ECFDF5; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--tint) 0%, #FFFFFF 75%); box-shadow: var(--shadow-1); transition: transform .2s ease, box-shadow .2s ease; }
+.why-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--acc); }
+.why-sky { --acc: #2563EB; --acc-ink: #1D4ED8; --tint: #EFF6FF; }
+.why-amber { --acc: #D97706; --acc-ink: #B45309; --tint: #FFFBEB; }
+.why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-3); }
+.why-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--acc); color: #FFFFFF; }
+.why-icon svg { width: 20px; height: 20px; }
+.why-card h3 { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); }
+.why-card p { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+.why-pill { margin-top: auto; align-self: flex-start; display: inline-flex; padding: 7px 11px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); font: 600 12px/1.3 var(--font-mono); color: var(--acc-ink); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .why-card:hover { transform: none; } }
+
+/* One rate card for the active region */
+.rate-card { margin-top: 20px; padding: 18px 20px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow-1); }
+.rate-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.rate-card-head h3 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
+.rate-region { padding: 5px 10px; border-radius: 999px; background: var(--mist); font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.rate-compare thead th { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); background: var(--alabaster); }
+.rate-compare thead th.col-bsp { background: #FEF2F2; color: #B91C1C; }
+.rate-compare thead th.col-vc { background: #ECFDF5; color: #047857; }
+.rate-compare td small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+.rate-compare td:last-child { color: #065F46; font-weight: 600; }
+.rate-note { margin-top: 12px; }
+@media (max-width: 860px) { .why-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .spend-card { padding: 16px; }
+  .rate-card { padding: 14px 12px; }
+  .rate-compare th, .rate-compare td { padding: 10px 6px; font-size: 13px; }
+  .rate-compare td.num, .rate-compare th.num { white-space: normal; }
 }
