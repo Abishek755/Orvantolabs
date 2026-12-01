@@ -16,6 +16,14 @@
     if (opt) opt.selected = true;
   }
   var msg = document.getElementById('f-msg');
+  // Industry from the use-case switcher (?industry=real-estate): letters and dashes only, matched to a known option
+  var industryOpt = null;
+  var industry = (new URLSearchParams(window.location.search).get('industry') || '').replace(/[^a-z-]/gi, '').toLowerCase();
+  var industrySelect = document.getElementById('f-industry');
+  if (industry && industrySelect) {
+    industryOpt = industrySelect.querySelector('option[data-industry="' + industry + '"]');
+    if (industryOpt) industryOpt.selected = true;
+  }
   // Free setup call (from the savings calculator): carry the scenario over.
   // Only whole numbers within the calculator's ranges are used.
   if (plan === 'setup' && msg && !msg.value) {
@@ -23,7 +31,7 @@
     var n = function (k, lo, hi) { var s = q.get(k) || ''; if (!/^\d{1,6}$/.test(s)) return null; var v = parseInt(s, 10); return v >= lo && v <= hi ? v : null; };
     var mk = n('mk', 0, 100000), ut = n('ut', 0, 100000), ag = n('ag', 1, 25);
     var fmt = function (v) { return v.toLocaleString('en-IN'); };
-    msg.value = 'Hi, I’d like to book the free 15-minute setup call for Vanto Connect.\n\nCompany:\nZoho CRM edition:\nPreferred day and time:\n' +
+    msg.value = 'Hi, I’d like to book the free 15-minute setup call for Vanto Connect.\n\nCompany:\n' + (industryOpt && industry !== 'other' ? 'Industry: ' + industryOpt.value + '\n' : '') + 'Zoho CRM edition:\nPreferred day and time:\n' +
       (mk !== null && ut !== null && ag !== null
         ? '\nFrom the savings calculator: ' + fmt(mk) + ' marketing and ' + fmt(ut) + ' utility messages a month, ' + ag + (ag === 1 ? ' agent' : ' agents') + (q.get('r') === 'IN' ? ' (India).' : ' (Global).') + '\n'
         : '');

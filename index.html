@@ -304,7 +304,7 @@
           "name": "Which Zoho CRM editions does Vanto Connect work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vanto Connect is built for Zoho CRM and installs into your existing Zoho CRM organization, so your team keeps working in the CRM it already uses. Tell us your Zoho CRM edition when you book the free 15-minute setup call and we’ll confirm compatibility before you pay."
+            "text": "Vanto Connect works with Zoho CRM Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One. It installs into your existing Zoho CRM organization, so your team keeps working in the CRM it already uses."
           }
         },
         {
@@ -375,6 +375,7 @@
         </a>
         <nav class="nav-center" aria-label="Primary">
           <ul class="nav-links" id="nav-links">
+          <li><a href="#use-cases" data-spy="use-cases">Use cases</a></li>
           <li><a href="#product" data-spy="product">Product</a></li>
           <li><a href="#features" data-spy="features">Features</a></li>
           <li><a href="#pricing" data-spy="pricing">Pricing</a></li>
@@ -398,45 +399,66 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-inner">
           <div class="hero-copy">
+            <span class="hero-kicker"><i aria-hidden="true"></i>Official Meta WhatsApp Cloud API · Zoho CRM native</span>
             <h1 id="hero-title" class="display-xl">Native WhatsApp, <span class="soft">built inside</span> Zoho&nbsp;CRM.</h1>
-            <p class="lede">Vanto Connect brings the WhatsApp Cloud API, a shared team inbox and n8n-style visual bot automation directly into Zoho CRM. Bring your own Meta account and pay Meta’s official rates — with 0% markup.</p>
+            <p class="lede">Shared inbox, voice calling, no-code bots and 1-click Zoho CRM Quotes &amp; Invoices — on your own Meta account, with 0% markup on Meta’s rates.</p>
             <div class="hero-ctas">
-              <a class="btn btn-light" href="#pricing">See plans &amp; pricing
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <a class="btn btn-ghost-dark" href="calculator.html">Calculate your savings</a>
+              <a class="btn btn-dark" href="#pricing">See plans &amp; pricing <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn btn-ghost" href="calculator.html">Calculate your savings</a>
+              <a class="btn-text" href="#demo"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1.2v7.6L8.6 5z" fill="currentColor"/></svg></span>Watch the 42-sec demo</a>
             </div>
+            <p class="hero-trust">Works with Zoho CRM <b>Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One</b>.</p>
           </div>
 
-          <figure class="stage" id="stage">
-            <div class="stage-view">
-            <canvas aria-hidden="true"></canvas>
-            <div class="stage-labels">
-              <a class="stage-label" href="#product" data-anchor="crm" data-align="below" data-explorer-tab="inbox">
-                <span class="stage-label-card"><span class="stage-label-dot"></span><span><strong>Zoho CRM · Leads</strong><small>Lead &amp; Contact field sync</small></span></span>
-              </a>
-              <a class="stage-label" href="#product" data-anchor="bot" data-align="left" data-explorer-tab="canvas">
-                <span class="stage-label-card"><span class="stage-label-dot"></span><span><strong>Visual Bot Nodes</strong><small>If / Else · Smart Questions</small></span></span>
-              </a>
-              <a class="stage-label" href="#product" data-anchor="wa" data-align="above" data-explorer-tab="spend">
-                <span class="stage-label-card"><span class="stage-label-dot"></span><span><strong>Meta WhatsApp Cloud API</strong><small>BYOC · 0% markup</small></span></span>
-              </a>
+          <figure class="hero-preview" aria-label="Sample Vanto Connect screen: a Zoho CRM lead with its WhatsApp conversation">
+            <div class="pv">
+              <div class="pv-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="crumbs">Zoho CRM / Leads / <b>Priya R.</b></span><span class="tag">Sample</span></div>
+              <div class="pv-body">
+                <div class="pv-thread">
+                  <p class="bubble in">Hi, I saw your ad. Can I get a quote for 12 users?</p>
+                  <p class="bubble out"><span class="who">Vanto bot</span>Happy to help! Which city are you in, and when do you want to start?</p>
+                  <p class="bubble in">Chennai, from next month.</p>
+                  <p class="sys-row"><i aria-hidden="true"></i><span>WhatsApp call · 04:12 · logged to Zoho CRM</span></p>
+                  <div class="doc-card"><span class="ic" aria-hidden="true">PDF</span><span><b>Quote QT-1042 · 12 users</b><span>Sent from Zoho CRM · PDF</span></span></div>
+                </div>
+                <dl class="pv-crm">
+                  <h4>Lead fields</h4>
+                  <div class="pv-field"><dt>Lead status</dt><dd>Qualified <span class="upd">by bot</span></dd></div>
+                  <div class="pv-field"><dt>City</dt><dd>Chennai <span class="upd">by bot</span></dd></div>
+                  <div class="pv-field"><dt>Start date</dt><dd>Next month <span class="upd">by bot</span></dd></div>
+                  <div class="pv-field"><dt>Lead source</dt><dd>Click-to-WhatsApp ad</dd></div>
+                  <div class="pv-field"><dt>Owner</dt><dd>Divya · Sales</dd></div>
+                </dl>
+              </div>
             </div>
-            </div>
-            <figcaption class="sr-only">Architecture of Vanto Connect: Zoho CRM Leads connect to Visual Bot nodes, which connect to the Meta WhatsApp Cloud API. Messages and data flow in both directions.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
 
-        <dl class="hero-specs">
-          <div class="hero-spec"><dt>Lives inside</dt><dd>Zoho CRM, natively</dd></div>
-          <div class="hero-spec"><dt>Meta billing</dt><dd>Bring your own API · 0% markup</dd></div>
-          <div class="hero-spec"><dt>Automation</dt><dd>n8n-style visual bot studio</dd></div>
-          <div class="hero-spec"><dt>Pricing</dt><dd>Monthly or annual plans, plus a limited launch offer</dd></div>
-        </dl>
+    <!-- ============ USE CASES ============ -->
+    <section class="section section-mist" id="use-cases" aria-labelledby="use-cases-title" data-use-cases>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Use cases</span>
+          <h2 id="use-cases-title" class="display-lg">See Vanto Connect in your business.</h2>
+          <p class="lede">Pick your industry to see the exact Zoho CRM workflow — from the first WhatsApp message to a 1-click Zoho CRM Quote.</p>
+        </div>
+        <div class="uc-tabs" role="tablist" aria-label="Industries">
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-real-estate" aria-controls="uc-panel" aria-selected="true" tabindex="0" data-uc-tab="real-estate">Real Estate &amp; Property</button>
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-healthcare" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-uc-tab="healthcare">Clinics &amp; Healthcare</button>
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-edtech" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-uc-tab="edtech">EdTech &amp; Coaching</button>
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-automotive" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-uc-tab="automotive">Automotive &amp; Dealerships</button>
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-wholesale" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-uc-tab="wholesale">B2B Wholesale &amp; Manufacturing</button>
+            <button class="uc-tab" type="button" role="tab" id="uc-tab-logistics" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-uc-tab="logistics">Service &amp; Logistics</button>
+        </div>
+        <div class="uc-panel" id="uc-panel" role="tabpanel" aria-labelledby="uc-tab-real-estate" data-uc-panel>
+          <div class="uc-copy" data-uc-copy><span class="uc-label">The bottleneck</span><p class="uc-problem">Portal and Click-to-WhatsApp ad leads wait hours for a reply — by the time an agent calls, the buyer has booked a site visit with another builder.</p><span class="uc-label">How Vanto Connect fixes it</span><ol class="uc-steps"><li class="uc-step" data-mods="bot"><span class="k">1</span><p><b>Instant WhatsApp greeting</b> the moment a portal or ad lead is created in Zoho CRM, with the project brochure attached.</p></li><li class="uc-step" data-mods="bot"><span class="k">2</span><p><b>No-code bot qualifies</b> budget, preferred location and move-in date, and writes each answer to the Lead’s Zoho CRM fields.</p></li><li class="uc-step" data-mods="inbox voice quotes"><span class="k">3</span><p><b>Agent calls from the shared inbox</b> and sends a 1-click Zoho CRM Quote PDF for the unit — in the same chat.</p></li></ol><span class="uc-label">Features used</span><div class="uc-mods"><button type="button" class="uc-mod is-used" data-mod="inbox" aria-pressed="false">Shared Team Inbox</button><button type="button" class="uc-mod is-used" data-mod="bot" aria-pressed="false">No-Code AI Bot</button><button type="button" class="uc-mod is-used" data-mod="quotes" aria-pressed="false">1-Click Zoho CRM Quotes &amp; Invoices</button><button type="button" class="uc-mod is-used" data-mod="voice" aria-pressed="false">WebRTC Voice Calling</button><button type="button" class="uc-mod" disabled>Zero-Markup Broadcasts</button></div><p class="uc-hint">Select a feature to see where it’s used in this workflow.</p></div>
+          <div class="uc-side" data-uc-side><div class="pv"><div class="pv-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="crumbs">Zoho CRM / Leads / <b>Site-visit enquiry</b></span><span class="tag">Sample</span></div><div class="uc-thread"><p class="bubble in">Hi, is the 3BHK at Lakeview Residences still available?</p><p class="bubble out"><span class="who">Vanto bot</span>Yes — two units left in Tower B. Which area are you looking in, and when would you like to move?</p><p class="bubble in">Near the metro, ideally by March.</p><p class="sys-row"><i aria-hidden="true"></i><span>Bot updated Zoho CRM · <b>Location</b> → Near metro · <b>Move-in</b> → March</span></p><div class="doc-card"><span class="ic" aria-hidden="true">PDF</span><span><b>Quote QT-2041 · Lakeview 3BHK, Tower B</b><span>Sent from Zoho CRM · PDF</span></span></div></div></div><a class="btn btn-dark btn-block uc-cta" href="contact.html?plan=setup&amp;industry=real-estate">See This Setup Live (Free 15-Min Call) <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="uc-note">We’ll walk through this exact workflow in your own Zoho CRM.</p></div>
+        </div>
       </div>
     </section>
 
@@ -463,7 +485,7 @@
           </div>
 
           <div class="explorer-stage">
-            <div class="app-frame" data-settle>
+            <div class="app-frame">
               <div class="app-bar">
                 <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="app-crumbs">Zoho CRM › Vanto Connect › <b data-crumb>Bot Studio</b></span>
@@ -736,11 +758,8 @@
         </div>
 
         <div class="feature-grid">
-          <article class="card feature reveal" data-tilt="2.5">
-            <div class="feature-top">
-              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M18 9v3h-6v3M6 9v3h6"/></svg></span>
-              <span class="feature-num">01</span>
-            </div>
+          <article class="card feature reveal">
+            <div class="fx" aria-hidden="true"><span class="fx-num">01</span><span class="fx-node"><span class="k">Trigger</span><span class="t">New Lead</span></span><span class="fx-wire"></span><span class="fx-node"><span class="k">Ask</span><span class="t">Budget · City</span></span><span class="fx-wire"></span><span class="fx-node on"><span class="k">Sync</span><span class="t">Zoho CRM fields</span></span></div>
             <h3>n8n-Style Visual Bot Studio</h3>
             <p>Design WhatsApp bots on a node canvas and send every validated answer straight into Zoho CRM.</p>
             <ul class="spec-list">
@@ -753,11 +772,8 @@
             </ul>
           </article>
 
-          <article class="card feature reveal" data-delay="1" data-tilt="2.5">
-            <div class="feature-top">
-              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg></span>
-              <span class="feature-num">02</span>
-            </div>
+          <article class="card feature reveal" data-delay="1">
+            <div class="fx" aria-hidden="true"><span class="fx-num">02</span><div class="fx-stack"><div class="fx-row"><span class="av">PR</span><b>Priya R.</b><span>Assigned · Divya</span><span class="end">Bot paused</span></div><div class="fx-row"><span class="av">AM</span><b>Arjun M.</b><span>WhatsApp call</span><span class="end ok">04:12 · logged</span></div></div></div>
             <h3>Unified Team Inbox &amp; Voice Calling</h3>
             <p>Your team answers WhatsApp from inside Zoho CRM, while the bot knows exactly when to step back.</p>
             <ul class="spec-list">
@@ -768,11 +784,8 @@
             </ul>
           </article>
 
-          <article class="card feature reveal" data-tilt="2.5">
-            <div class="feature-top">
-              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-5M11 16V5M16 16v-8M20 16v-3"/></svg></span>
-              <span class="feature-num">03</span>
-            </div>
+          <article class="card feature reveal">
+            <div class="fx" aria-hidden="true"><span class="fx-num">03</span><div class="fx-bars"><div class="fx-bar hl"><span>Marketing</span><span><i style="width:62%"></i></span><span>62%</span></div><div class="fx-bar"><span>Utility</span><span><i style="width:24%"></i></span><span>24%</span></div><div class="fx-bar"><span>Service</span><span><i style="width:14%"></i></span><span>14%</span></div></div></div>
             <h3>Direct Meta API Spend &amp; Click-to-WhatsApp Ad Attribution</h3>
             <p>See what Meta is charging you in real time, and which ads are actually producing leads.</p>
             <ul class="spec-list">
@@ -782,11 +795,8 @@
             </ul>
           </article>
 
-          <article class="card feature reveal" data-delay="1" data-tilt="2.5">
-            <div class="feature-top">
-              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
-              <span class="feature-num">04</span>
-            </div>
+          <article class="card feature reveal" data-delay="1">
+            <div class="fx" aria-hidden="true"><span class="fx-num">04</span><div class="fx-stack"><div class="fx-row"><span class="av">PDF</span><b>Quote QT-1042</b><span>Zoho CRM</span><span class="end ok">Sent</span></div><div class="fx-row"><span class="av">TPL</span><b>festive_offer</b><span>250 recipients</span><span class="end">0% markup</span></div></div></div>
             <h3>Campaign Broadcasts &amp; Zoho CRM Quotes &amp; Invoices</h3>
             <p>Reach opted-in contacts with approved templates and deliver financial documents automatically.</p>
             <ul class="spec-list">
@@ -856,9 +866,9 @@
           <p class="lede">Vanto Connect is delivered digitally. Nothing is shipped — we complete technical onboarding with you and activate it in your workspace.</p>
         </div>
         <ol class="steps">
-          <li class="card step reveal" data-tilt="2"><span class="n">STEP 01</span><h3>Choose your plan</h3><p>A monthly Starter, Growth or Pro plan<span class="inr-only"> in INR or USD</span><span class="usd-only"> in USD</span> — or the limited one-time launch license.</p></li>
-          <li class="card step reveal" data-delay="1" data-tilt="2"><span class="n">STEP 02</span><h3>Connect your Meta WhatsApp Cloud API</h3><p>Bring your own Meta WhatsApp Business Cloud API account. Meta bills conversation fees to you directly.</p></li>
-          <li class="card step reveal" data-delay="2" data-tilt="2"><span class="n">STEP 03</span><h3>Activate inside Zoho CRM</h3><p>On a free 15-minute setup call we complete technical onboarding and activate Vanto Connect in your Zoho CRM workspace.</p></li>
+          <li class="card step reveal"><span class="n">STEP 01</span><h3>Choose your plan</h3><p>A monthly Starter, Growth or Pro plan<span class="inr-only"> in INR or USD</span><span class="usd-only"> in USD</span> — or the limited one-time launch license.</p></li>
+          <li class="card step reveal" data-delay="1"><span class="n">STEP 02</span><h3>Connect your Meta WhatsApp Cloud API</h3><p>Bring your own Meta WhatsApp Business Cloud API account. Meta bills conversation fees to you directly.</p></li>
+          <li class="card step reveal" data-delay="2"><span class="n">STEP 03</span><h3>Activate inside Zoho CRM</h3><p>On a free 15-minute setup call we complete technical onboarding and activate Vanto Connect in your Zoho CRM workspace.</p></li>
         </ol>
       </div>
     </section>
@@ -950,7 +960,7 @@
           </details>
           <details>
             <summary>Which Zoho CRM editions does Vanto Connect work with?<span class="pm" aria-hidden="true"></span></summary>
-            <div class="answer"><p>Vanto Connect is built for Zoho CRM and installs into your existing Zoho CRM organization, so your team keeps working in the CRM it already uses. Tell us your Zoho CRM edition when you book the free 15-minute setup call and we’ll confirm compatibility before you pay.</p></div>
+            <div class="answer"><p>Vanto Connect works with Zoho CRM Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One. It installs into your existing Zoho CRM organization, so your team keeps working in the CRM it already uses.</p></div>
           </details>
           <details>
             <summary>How long does onboarding take?<span class="pm" aria-hidden="true"></span></summary>
@@ -1057,8 +1067,7 @@
   <script src="js/plans-sync.js" defer></script>
   <script src="js/razorpay-checkout.js" defer></script>
   <script src="js/calculator.js" defer></script>
+  <script src="js/use-cases.js" defer></script>
   <script src="explorer.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="stage.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 > Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM by Orvanto Labs (Kovilpatti, Tamil Nadu, India). It gives sales and support teams a shared WhatsApp inbox, WhatsApp voice calling, no-code bots, template broadcasts and 1-click Zoho CRM Quotes & Invoices sent as WhatsApp PDFs. Customers bring their own Meta WhatsApp Business Cloud API account: Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
 
-Pricing (monthly): India (INR) Starter ₹499, Growth ₹1,499, Pro ₹2,499; Global (USD) Starter $25, Growth $49, Pro $69. Annual billing is 10 months' price (2 months free). Founding Lifetime Access is a limited one-time launch offer for the first 50 workspaces, starting at ₹14,999 (India) or $650 (Global). Applicable taxes may be added at checkout. Onboarding starts with a free 15-minute setup call.
+Pricing (monthly): India (INR) Starter ₹499, Growth ₹1,499, Pro ₹2,499; Global (USD) Starter $25, Growth $49, Pro $69. Annual billing is 10 months' price (2 months free). Founding Lifetime Access is a limited one-time launch offer for the first 50 workspaces, starting at ₹14,999 (India) or $650 (Global). Applicable taxes may be added at checkout. Works with Zoho CRM Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One. Onboarding starts with a free 15-minute setup call.
 
 ## Product
 

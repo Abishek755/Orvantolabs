@@ -2,7 +2,7 @@
 
 > Vanto Connect is a native WhatsApp Cloud API app built inside Zoho CRM. Teams answer, call, automate and broadcast on WhatsApp without leaving Zoho CRM, and send Zoho CRM Quotes & Invoices as WhatsApp PDFs in one click. Customers bring their own Meta WhatsApp Business Cloud API account (BYOC): Meta bills message charges directly at its official rates, and Vanto Connect adds 0% markup.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 Website: https://orvantolabs.in/
 Demo video: https://youtu.be/kJffe9H-tyA
 Savings calculator: https://orvantolabs.in/calculator
@@ -15,6 +15,19 @@ Vanto Connect is a product of Orvanto Labs, based in Kovilpatti, Tamil Nadu, Ind
 ## Product overview
 
 Vanto Connect lives inside Zoho CRM, so WhatsApp conversations, calls, bot answers and documents stay on the Lead and Contact records your team already works from. It connects to the official Meta WhatsApp Cloud API through the customer's own Meta WhatsApp Business account. There is no per-message resale: Meta charges the customer directly, and Vanto Connect shows that spend in real time.
+
+## Supported Zoho CRM editions
+
+Zoho CRM Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One.
+
+## Use cases
+
+- Real Estate & Property: instant WhatsApp greeting on new portal or ad leads, bot qualification of budget, location and move-in date into Zoho CRM fields, and 1-click Zoho CRM Quote PDFs for units
+- Clinics & Healthcare: bot-booked appointments on the Zoho CRM Contact, consultation invoices as WhatsApp PDFs, and health-check templates at Meta's direct rate
+- EdTech & Coaching: Click-to-WhatsApp ad leads qualified by course, batch and mode, counsellor calls over WhatsApp, and fee quotes from Zoho CRM
+- Automotive & Dealerships: test-drive bookings captured by the bot, consultant calls logged on the record, and on-road price quotes in one click
+- B2B Wholesale & Manufacturing: dealer orders captured into Zoho CRM, 1-click quotes and invoices, and price lists broadcast at Meta's direct rate
+- Service & Logistics: pickups and service visits booked by the bot, exceptions routed to dispatch in the shared inbox, and invoice PDFs on completion
 
 ## Features
 
@@ -105,7 +118,7 @@ Yes. Vanto Connect uses a Bring Your Own Cloud (BYOC) model: you connect your ow
 No — 0% markup. You pay Meta directly at Meta's official rates, and Vanto Connect shows your real-time spend by category (Marketing, Utility, Authentication and Service). You pay Orvanto Labs only for your Vanto Connect plan or launch licence.
 
 ### Which Zoho CRM editions does Vanto Connect work with?
-Vanto Connect is built for Zoho CRM and installs into your existing Zoho CRM organization. Tell Orvanto Labs your Zoho CRM edition when you book the free 15-minute setup call, and compatibility is confirmed before you pay.
+Vanto Connect works with Zoho CRM Standard, Professional, Enterprise and Ultimate editions, Zoho CRM Plus and Zoho One. It installs into your existing Zoho CRM organization, so teams keep working in the CRM they already use.
 
 ### How long does onboarding take?
 Onboarding starts with a free 15-minute setup call: Orvanto Labs connects your Meta WhatsApp Business Cloud API account and activates Vanto Connect inside your Zoho CRM. If your Meta Business account still needs verification, or your message templates need approval, Meta's own review can take longer. Book the call here: https://orvantolabs.in/contact
