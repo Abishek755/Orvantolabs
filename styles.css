@@ -1120,3 +1120,81 @@ html.js .calc-noscript { display: none; }
 
 /* Wordmark on dark surfaces (footer, 404): keep the white plate so the navy letters stay visible */
 .site-footer .brand-pill, .notfound .brand-pill { padding: 8px 12px; border-radius: 8px; background: #fff; }
+
+/* ---------- Pricing page (/pricing only — scoped to body.page-pricing) ---------- */
+.page-pricing .eyebrow::before { display: none; }
+/* Header: copy left, layered perspective highlight card right */
+.pricing-hero { padding: calc(var(--nav-space) + clamp(20px, 2.6vw, 32px)) 0 clamp(20px, 2.4vw, 28px); overflow: hidden; }
+.pricing-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.pricing-hero h1 { margin-top: 0; }
+.iso { perspective: 1400px; display: flex; justify-content: center; }
+.iso-stack { position: relative; width: 100%; max-width: 420px; height: 214px; transform-style: preserve-3d; transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg); }
+.iso-card { position: absolute; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 22px 40px -24px rgba(15, 23, 42, 0.35); }
+.iso-k { font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+.iso-back { top: 0; left: 0; width: 82%; transform: translateZ(-40px); background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); }
+.iso-flow { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+.iso-flow b { font: 600 11.5px/1 var(--font-body); color: var(--ink-2); padding: 6px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); white-space: nowrap; }
+.iso-flow i { flex: 1 1 10px; min-width: 8px; height: 1px; background: var(--line-2); }
+.iso-mid { top: 70px; left: 14%; width: 70%; flex-direction: row; align-items: center; gap: 14px; transform: translateZ(0); background: var(--obsidian); border-color: var(--obsidian); color: var(--on-dark); }
+.iso-big { font: 700 2.3rem/1 var(--font-display); letter-spacing: -0.04em; color: var(--emerald-400); }
+.iso-t { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; line-height: 1.35; color: var(--on-dark-3); }
+.iso-t b { font: 600 14px/1.2 var(--font-display); color: var(--on-dark); }
+.iso-front { top: 148px; left: 40%; width: 58%; transform: translateZ(40px); border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF7 100%); }
+.iso-front .iso-k { color: var(--emerald-700); }
+.iso-price { font: 700 1.45rem/1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.iso-price em { font-style: normal; color: var(--ink-3); font-weight: 500; }
+.iso-price small { font: 500 13px/1 var(--font-body); color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .iso-stack { animation: iso-float 7s ease-in-out infinite; }
+  @keyframes iso-float { 0%, 100% { transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg) translateY(0); } 50% { transform: rotateX(12deg) rotateY(-20deg) rotateZ(2deg) translateY(-5px); } }
+}
+@media (max-width: 900px) {
+  .pricing-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .iso { perspective: none; justify-content: flex-start; }
+  .iso-stack { animation: none; transform: none; height: auto; max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .iso-card { position: static; width: auto; transform: none; padding: 10px 12px; gap: 6px; box-shadow: var(--shadow-1); }
+  .iso-back { order: 2; } .iso-mid { order: 1; flex-direction: column; align-items: flex-start; gap: 6px; } .iso-front { order: 3; }
+  .iso-flow { display: none; }
+  .iso-back .iso-k { font: 600 14px/1.3 var(--font-display); letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+  .iso-big { font-size: 1.45rem; }
+  .iso-t { font-size: 11.5px; }
+  .iso-price { font-size: 1.15rem; }
+}
+@media (max-width: 560px) {
+  .iso-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iso-mid { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .iso-t { display: block; } .iso-t b { margin-right: 6px; }
+}
+
+/* Soft backdrop behind the plans + launch offer */
+.pricing-backdrop {
+  background:
+    radial-gradient(55% 45% at 0% 55%, rgba(16, 185, 129, 0.07), transparent 70%),
+    radial-gradient(50% 40% at 100% 85%, rgba(14, 116, 144, 0.06), transparent 70%),
+    linear-gradient(180deg, #F8FAFC 0%, #EEF4F2 50%, #F8FAFC 100%);
+}
+
+/* Founding Lifetime Access: equal-height columns, CTAs on one bottom line */
+.page-pricing .launch { align-items: stretch; }
+.page-pricing .launch-copy { display: flex; flex-direction: column; justify-content: center; }
+.page-pricing .launch h3 { margin-top: 0; }
+.page-pricing .launch-options { align-items: stretch; }
+.page-pricing .launch-option { height: 100%; }
+.page-pricing .launch-option .btn { margin-top: auto; }
+.page-pricing .launch-option .term { margin-bottom: 18px; }
+
+/* How you get started: tinted, colour-coded step cards */
+.page-pricing .step {
+  --acc: var(--emerald-700); --acc-tint: #ECFDF5; --acc-line: rgba(16, 185, 129, 0.35);
+  position: relative; overflow: hidden; padding: 22px 20px 20px;
+  background: linear-gradient(180deg, var(--acc-tint) 0%, #FFFFFF 62%);
+  border-color: var(--line); box-shadow: var(--shadow-1);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.page-pricing .step::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--acc); }
+.page-pricing .step:nth-child(2) { --acc: #0369A1; --acc-tint: #EFF6FF; --acc-line: rgba(3, 105, 161, 0.3); }
+.page-pricing .step:nth-child(3) { --acc: #334155; --acc-tint: #F1F5F9; --acc-line: rgba(51, 65, 85, 0.28); }
+.page-pricing .step .n { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font: 600 11px/1 var(--font-mono); letter-spacing: 0.07em; color: var(--acc); background: #FFFFFF; border: 1px solid var(--acc-line); }
+.page-pricing .step h3 { margin-top: 14px; color: var(--ink); }
+.page-pricing .step:hover { transform: translateY(-3px); border-color: var(--acc-line); box-shadow: var(--shadow-3); }
+@media (prefers-reduced-motion: reduce) { .page-pricing .step:hover { transform: none; } }

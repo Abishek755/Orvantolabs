@@ -149,7 +149,7 @@
 }
   </script>
 </head>
-<body>
+<body class="page-pricing">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
@@ -181,16 +181,33 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
-        <span class="eyebrow">Pricing</span>
-        <h1 id="page-title">Plans for every Zoho CRM team.</h1>
-        <p class="lede">Three plans, billed monthly in <span class="inr-only">INR or </span>USD — or annually with 2 months free. Meta conversation fees are separate and billed to you directly by Meta.</p>
+    <section class="page-hero pricing-hero" aria-labelledby="page-title">
+      <div class="container pricing-hero-grid">
+        <div class="pricing-hero-copy">
+          <h1 id="page-title">Plans for every Zoho CRM team.</h1>
+          <p class="lede">Three plans, billed monthly in <span class="inr-only">INR or </span>USD — or annually with 2 months free. Meta conversation fees are separate and billed to you directly by Meta.</p>
+        </div>
+        <div class="iso" role="img" aria-label="Pricing highlights: 0% Meta markup, direct Meta Cloud API, plans from $25 a month">
+          <div class="iso-stack">
+            <div class="iso-card iso-back" aria-hidden="true">
+              <span class="iso-k">Direct Meta Cloud API</span>
+              <span class="iso-flow"><b>Your WABA</b><i></i><b>Meta Cloud API</b><i></i><b>Zoho CRM</b></span>
+            </div>
+            <div class="iso-card iso-mid" aria-hidden="true">
+              <span class="iso-big">0%</span>
+              <span class="iso-t"><b>Meta markup</b>At official Meta rates</span>
+            </div>
+            <div class="iso-card iso-front" aria-hidden="true">
+              <span class="iso-k">Plans start at</span>
+              <span class="iso-price"><span class="inr-only">₹499 <em>/</em> </span>$25<small>/mo</small></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============ PRICING ============ -->
-    <section class="section section-mist hairline-top" id="pricing" aria-labelledby="page-title" data-plans data-cycle="monthly" data-currency="USD">
+    <section class="section section-mist hairline-top pricing-backdrop" id="pricing" aria-labelledby="page-title" data-plans data-cycle="monthly" data-currency="USD">
       <div class="container">
 
         <div class="pricing-toolbar">
@@ -202,10 +219,9 @@
             <button type="button" data-set-currency="INR" aria-pressed="false">INR ₹</button>
             <button type="button" data-set-currency="USD" aria-pressed="true">USD $</button>
           </div>
-          <span class="sync-note"><i aria-hidden="true"></i><span data-sync-text>Plan data from vanto-admin</span></span>
         </div>
 
-        <!-- Recurring tiers (monthly / annual): static snapshot of the vanto-admin plans API, re-rendered live by js/plans-sync.js -->
+        <!-- Recurring tiers (monthly / annual): static snapshot of the live plans API, re-rendered live by js/plans-sync.js -->
         <div class="pricing-grid reveal" data-plans-grid>
           <article class="card plan has-annual" data-plan="starter"><div class="plan-tag"><span class="chip"><span data-cycle-show="monthly">Monthly</span><span data-cycle-show="annual">Annual</span></span></div><h3>Starter</h3><p class="for">For small teams starting on WhatsApp</p><div class="price"><span class="amt"><span data-cycle-show="monthly"><span data-cur="INR">₹499</span><span data-cur="USD">$25</span><span class="per">/mo</span></span><span data-cycle-show="annual"><span data-cur="INR">₹4,990</span><span data-cur="USD">$249.99</span><span class="per">/yr</span></span></span><span class="cur" data-cycle-show="monthly">per month · billed in <span data-cur="INR">INR</span><span data-cur="USD">USD</span></span><span class="cur" data-cycle-show="annual">per year · billed annually in <span data-cur="INR">INR</span><span data-cur="USD">USD</span></span></div><a class="btn btn-ghost btn-block" href="/contact?plan=starter" data-checkout="starter" data-cycle="monthly">Choose Starter <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="plan-list"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 team seats</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shared Team Inbox inside Zoho CRM</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited WhatsApp messages</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>250 broadcast contacts / month</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>100 Zoho Workflow automations / month</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 quote &amp; invoice PDFs / month</span></li></ul><p class="limits-title">Plan limits</p><div class="limits"><div><b>2</b><span>Zoho CRM users</span></div><div><b>250</b><span>broadcast recipients / month</span></div><div><b>100</b><span>automation runs / month</span></div><div><b>None</b><span>voice call minutes / month</span></div><div><b>50</b><span>PDF documents / month</span></div><div><b>10</b><span>saved quick replies</span></div></div></article>
           <article class="card plan featured has-annual" data-plan="growth"><div class="plan-tag"><span class="chip"><span data-cycle-show="monthly">Monthly</span><span data-cycle-show="annual">Annual</span></span><span class="chip chip-emerald">Most popular</span></div><h3>Growth</h3><p class="for">For sales teams that call, sell and advertise</p><div class="price"><span class="amt"><span data-cycle-show="monthly"><span data-cur="INR">₹1,499</span><span data-cur="USD">$49</span><span class="per">/mo</span></span><span data-cycle-show="annual"><span data-cur="INR">₹14,990</span><span data-cur="USD">$490</span><span class="per">/yr</span></span></span><span class="cur" data-cycle-show="monthly">per month · billed in <span data-cur="INR">INR</span><span data-cur="USD">USD</span></span><span class="cur" data-cycle-show="annual">per year · billed annually in <span data-cur="INR">INR</span><span data-cur="USD">USD</span></span></div><a class="btn btn-dark btn-block" href="/contact?plan=growth" data-checkout="growth" data-cycle="monthly">Choose Growth <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="plan-list"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 team seats</span></li><li class="all">Everything in Starter, plus:</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No-code keyword &amp; menu bots</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WhatsApp voice calling · 1,000 min / month</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Meta Product Catalog &amp; Ad Spend / CPL ROI</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5,000 broadcast contacts / month</span></li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2,500 automations &amp; 500 PDFs / month</span></li></ul><p class="limits-title">Plan limits</p><div class="limits"><div><b>10</b><span>Zoho CRM users</span></div><div><b>5,000</b><span>broadcast recipients / month</span></div><div><b>2,500</b><span>automation runs / month</span></div><div><b>1,000</b><span>voice call minutes / month</span></div><div><b>500</b><span>PDF documents / month</span></div><div><b>Unlimited</b><span>saved quick replies</span></div></div></article>
@@ -216,7 +232,6 @@
         <div class="pricing-divider" aria-hidden="true">Limited launch offer</div>
         <div class="launch reveal" id="launch-offer" data-plan="lifetime" aria-labelledby="launch-title">
           <div class="launch-copy">
-            <span class="launch-tag"><i aria-hidden="true"></i>Limited new-launch offer · First 50 workspaces</span>
             <h3 id="launch-title">Founding Lifetime Access</h3>
             <p class="launch-note">Special launch offer for early adopters — pay once instead of monthly recurring billing. Includes full Growth/Pro features, up to 10 Zoho CRM users, and 0% markup on Meta Cloud API.</p>
           </div>
@@ -256,7 +271,6 @@
     <section class="section section-paper" id="onboarding" aria-labelledby="onboarding-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">How you get started</span>
           <h2 id="onboarding-title" class="display-lg">From plan to live in your Zoho CRM.</h2>
           <p class="lede">Vanto Connect is delivered digitally. Nothing is shipped — we complete technical onboarding with you and activate it in your workspace.</p>
         </div>
